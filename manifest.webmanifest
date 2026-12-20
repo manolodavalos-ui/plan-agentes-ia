@@ -3,7 +3,7 @@
   "short_name": "Agentes IA",
   "description": "Plan de estudio de 10 semanas: sesiones, recursos, cronómetro y avance.",
   "lang": "es-MX",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
