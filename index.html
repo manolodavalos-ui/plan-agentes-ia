@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1f4b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Agentes IA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Plan de agentes IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: concentrado y práctico, una herramienta de estudio diaria
+   IDEA: cuaderno de laboratorio; cada sesión es un experimento que se marca
+   PICTURE: el avance grande en magenta y la tarjeta "Hoy toca", lista para usar
+   COLOUR and TYPE: banda azul Oxford, paneles blancos, magenta para el avance; Red Hat Display + Text
+   LAYOUT: banda superior con avance y siguiente sesión, cronómetro, semanas en carrusel y días en lista */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f9,#070f26);--panel:light-dark(#fff,#0e1a3d);--ink:light-dark(#0b1f4b,#e6ebf7);--mut:light-dark(#56617c,#9aa6c6);--line:light-dark(#dde2ee,#1f2c55);--band:light-dark(#0b1f4b,#0a1636);--ac:#e0115f;--acs:light-dark(#fde7ef,#3a0d24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.clock{font-family:"Red Hat Display",system-ui,sans-serif}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:600}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pri{background:var(--ac);color:#fff}
+.ghost{background:transparent;border:1.5px solid currentColor}
+a{color:inherit}
+.hero{background:var(--band);color:#fff;padding-top:max(clamp(24px,4vw,56px),calc(env(safe-area-inset-top) + 16px))}
+footer{padding-bottom:calc(env(safe-area-inset-bottom) + 24px)!important}
+.acct{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0;color:#b9c4e4}
+.big{font-size:clamp(72px,12vw,140px);font-weight:700;line-height:1;color:#ff3d86;margin:18px 0 10px;letter-spacing:-.02em}
+.big small{font-size:.4em;margin-left:4px}
+.bar{height:10px;background:#ffffff26;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s}
+.count{margin:10px 0 0;color:#d5dcf0}
+.today{background:var(--panel);color:var(--ink);border-radius:16px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px #0007}
+.lbl{margin:0;font-size:13px;font-weight:600;color:var(--ac)}
+.when{margin:4px 0 0;color:var(--mut)}
+.today h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:10px 0 12px;text-wrap:balance}
+.res{display:inline-flex;align-items:center;gap:6px;font-weight:600;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.timer{background:var(--panel);border-bottom:1px solid var(--line)}
+.timer .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center}
+.clock{font-size:clamp(44px,6vw,64px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.blk{margin:0 0 8px;font-weight:600}.blk span{color:var(--mut);font-weight:400}
+.segs{display:flex;gap:4px;height:14px}
+.segs i{border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.segs i b{position:absolute;inset:0 auto 0 0;background:var(--ac)}
+.segl{display:flex;gap:4px;font-size:13px;color:var(--mut);margin-top:6px}
+.segl span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl .ghost{color:var(--ink)}
+h3{font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0}
+.chips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.chip{flex:none;scroll-snap-align:start;width:112px;text-align:left;background:var(--panel);border:1.5px solid var(--line);padding:10px 12px;min-height:72px;display:grid;gap:6px}
+.chip[aria-current=true]{border-color:var(--ac)}
+.chip small{color:var(--mut);font-weight:500}
+.mini{height:5px;background:var(--line);border-radius:3px;overflow:hidden}.mini i{display:block;height:100%;background:var(--ac)}
+.whead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:end;margin:18px 0 14px}
+.whead p{margin:4px 0 0;color:var(--mut)}
+.nav{display:flex;gap:8px}.nav button{background:var(--panel);border:1.5px solid var(--line);color:var(--ink);width:44px;padding:0}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.chk{width:44px;height:44px;padding:0;border:2px solid var(--line);background:transparent;display:grid;place-items:center}
+.chk svg{width:22px;height:22px;opacity:0}
+.done .chk{background:var(--ac);border-color:var(--ac);color:#fff}.done .chk svg{opacity:1}
+.done .txt{color:var(--mut)}
+.dn{font-size:13px;font-weight:600;color:var(--ac)}
+.txt{margin:2px 0 4px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:14px;color:var(--mut)}
+.meta a{color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.nb{background:transparent;color:var(--ink);padding:0 4px;font-weight:600;font-size:14px}
+textarea{width:100%;min-height:84px;margin-top:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:16px;resize:vertical}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;color:var(--mut);font-size:14px}
+.foot button{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.timer .in{grid-template-columns:1fr;gap:14px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+  <div>
+    <h1>Plan de agentes IA con Claude</h1>
+    <p class="sub">10 semanas + certificación · 2 horas diarias</p>
+    <div class="big"><span id="pct">0</span><small>%</small></div>
+    <div class="bar"><i id="pbar"></i></div>
+    <p class="count" id="count">0 de 66 sesiones</p>
+  </div>
+  <div class="today" aria-live="polite">
+    <p class="lbl">Hoy toca</p>
+    <p class="when" id="tWhen"></p>
+    <h2 id="tText"></h2>
+    <a class="res" id="tRes" target="_blank" rel="noopener"></a>
+    <div class="row"><button class="pri" id="tDone">Marcar como hecho</button><button class="ghost" id="tGo" style="color:var(--ink)">Iniciar sesión de 2 h</button></div>
+  </div>
+</div></header>
+
+<section class="band timer" id="timer"><div class="in">
+  <div class="clock" id="clock">10:00</div>
+  <div>
+    <p class="blk" id="blk">Repaso <span>· relee las notas de la sesión anterior</span></p>
+    <div class="segs" id="segs"></div>
+    <div class="segl" id="segl"></div>
+  </div>
+  <div class="ctl"><button class="pri" id="play">Iniciar</button><button class="ghost" id="skip">Siguiente</button><button class="ghost" id="reset">Reiniciar</button></div>
+</div></section>
+
+<main class="band"><div class="in">
+  <div class="chips" id="chips" aria-label="Semanas"></div>
+  <div class="whead"><div><h3 id="wTitle"></h3><p id="wGoal"></p></div><div class="nav"><button id="prev" aria-label="Semana anterior">‹</button><button id="next" aria-label="Semana siguiente">›</button></div></div>
+  <ol id="days"></ol>
+</div></main>
+
+<footer class="band" style="padding-top:0"><div class="in foot"><span id="sync">Cargando tu avance…</span><span class="acct"><button id="inst" hidden>Instalar app</button><button id="login" hidden>Entrar con Google para sincronizar</button><button id="logout" hidden class="ghost" style="color:var(--ink)">Salir</button></span></div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+const R={docs:['Docs de Claude','https://docs.claude.com'],aca:['Anthropic Academy','https://www.anthropic.com/learn'],tut:['Tutorial de prompts','https://github.com/anthropics/prompt-eng-interactive-tutorial'],api:['Building with the Claude API','https://anthropic.skilljar.com/claude-with-the-anthropic-api'],sk:['Cursos en Skilljar','https://anthropic.skilljar.com/'],sub:['Introduction to subagents','https://anthropic.skilljar.com/introduction-to-subagents'],bea:['Building effective agents','https://www.anthropic.com/engineering/building-effective-agents'],mars:['Multi-agent research system','https://www.anthropic.com/engineering/multi-agent-research-system'],sdk:['Guía del Agent SDK','https://claude.com/blog/building-agents-with-the-claude-agent-sdk'],ps:['Curso en Pluralsight','https://www.pluralsight.com/courses/building-claude-agent-sdk'],kk:['Laboratorio KodeKloud','https://kodekloud.com/courses/learn-by-doing-building-ai-agents-with-claude-agent-sdk']};
+const W=[
+ {p:'Fase 1 · Fundamentos',g:'Prompts claros y estructurados',d:[['Instalar Python y VS Code, crear la API key con límite de gasto e inscribirte en Anthropic Academy','docs'],['AI Fluency: módulos 1 y 2','aca'],['Terminar AI Fluency y obtener el certificado','aca'],['Tutorial de prompts, capítulos 1–4: estructura, claridad y roles','tut'],['Tutorial de prompts, capítulos 5–9: XML, ejemplos y razonamiento paso a paso','tut'],['Proyecto: 5 prompts para un caso de tu trabajo y comparar resultados','']]},
+ {p:'Fase 2 · Claude API',g:'Conversaciones y evaluaciones',d:[['Introducción, modelos y acceso a la API; tu primera llamada','api'],['Conversaciones de varios turnos y system prompts','api'],['Temperatura, streaming y salida estructurada (JSON)','api'],['Evaluación de prompts: flujo típico y datos de prueba','api'],['Calificar resultados con código y con el modelo','api'],['Proyecto: chatbot de consola con system prompt y eval de 10 casos','']]},
+ {p:'Fase 2 · Claude API',g:'Herramientas y conocimiento',d:[['Técnicas de prompt engineering del curso y su ejercicio','api'],['Tool use: funciones, esquemas y manejo de bloques','api'],['Tool use de varios turnos y herramientas integradas','api'],['RAG: dividir documentos, embeddings y búsqueda híbrida','api'],['Extended thinking, imágenes, PDFs, citas y prompt caching','api'],['Proyecto: asistente con 2 herramientas y RAG sobre tus documentos','']]},
+ {p:'Fase 3 · MCP y Claude Code',g:'Model Context Protocol',d:[['Introduction to MCP: clientes, servidores y conceptos','sk'],['Crear un servidor MCP con herramientas','sk'],['Resources y prompts en MCP','sk'],['MCP Advanced Topics: sampling, notificaciones y transportes','sk'],['Conectar tu servidor a Claude y depurarlo con MCP Inspector','sk'],['Proyecto: servidor MCP con datos de un negocio (inventario o clientes)','']]},
+ {p:'Fase 3 · MCP y Claude Code',g:'Claude Code y subagentes',d:[['Claude Code in Action: instalación, contexto y CLAUDE.md','sk'],['Comandos, hooks e integración con MCP','sk'],['Curso Introduction to subagents','sub'],['Diseñar subagentes (rol, herramientas, contexto aislado) y crear 2','sub'],['Curso Introduction to Agent Skills: qué son y cómo crearlas','sk'],['Proyecto: flujo con 2 subagentes (revisor y tester) sobre una app tuya','']]},
+ {p:'Fase 4 · Multiagente',g:'Un agente bien hecho',d:[['Leer Building effective agents: los 5 patrones de flujo','bea'],['Agent SDK: instalación, ciclo del agente y primer agente','sdk'],['Herramientas integradas, propias y MCP dentro del SDK','sdk'],['Permisos, sesiones y hooks','sdk'],['Manejo de contexto y memoria','sdk'],['Proyecto: un agente que resuelve una tarea de principio a fin','']]},
+ {p:'Fase 4 · Multiagente',g:'Varios agentes coordinados',d:[['Leer How we built our multi-agent research system','mars'],['Subagentes en el SDK: especialistas y delegación','sdk'],['Orquestador-trabajadores: dividir, paralelizar y combinar','sdk'],['Traspasos entre agentes y sus límites','sdk'],['Curso de Pluralsight o laboratorio de KodeKloud','ps'],['Proyecto: sistema de 3 agentes (orquestador + 2 especialistas)','']]},
+ {p:'Fase 5 · Operación',g:'Confiable, barato y seguro',d:[['Evals para agentes: casos, métricas y modelo como juez','docs'],['Observabilidad: logs, trazas y depuración','docs'],['Costos: modelo por agente, caching, límites y lotes','docs'],['Seguridad: permisos mínimos, inyección de prompts y aprobación humana','docs'],['Despliegue: errores, reintentos y Managed Agents','docs'],['Aplicar todo al sistema de la semana 7','']]},
+ {p:'Fase 6 · Proyecto final',g:'Diseño y construcción',d:[['Definir alcance, riesgos y criterios de éxito',''],['Diseñar la arquitectura: agentes, herramientas y traspasos',''],['Construir el orquestador',''],['Construir el primer agente especialista',''],['Construir el segundo agente especialista',''],['Integrar todo y hacer una prueba completa','']]},
+ {p:'Fase 6 · Proyecto final',g:'Calidad y cierre',d:[['Escribir la suite de evals',''],['Corregir las fallas que encontraron los evals',''],['Optimizar costos y revisar la seguridad',''],['Documentar arquitectura y operación',''],['Grabar una demo para tu portafolio',''],['Retrospectiva y siguiente proyecto','']]},
+ {p:'Certificación (opcional)',g:'Preparación para la CCA-F',d:[['Leer la guía oficial del examen y sus dominios','sk'],['Repasar tu bitácora en los dominios con más peso',''],['Primer examen de práctica, sin ayuda','sk'],['Estudiar los temas que fallaste',''],['Segundo examen de práctica','sk'],['Revisar el acceso por el Claude Partner Network','sk']]}
+];
+const DN=['Lun','Mar','Mié','Jue','Vie','Sáb'],TOTAL=W.length*6;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=(w,i)=>'w'+(w+1)+'d'+(i+1);
+const fmt=v=>{const d=new Date(String(v)+'T12:00');return isNaN(d)?'':d.toLocaleDateString('es-MX',{day:'numeric',month:'short'})};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+let S={done:{},notes:{}},sel=0,open={};
+try{const l=JSON.parse(localStorage.getItem('planAgentes')||'null');if(l&&l.done)S={done:l.done,notes:l.notes||{}}}catch(e){}
+const nextP=()=>{for(let w=0;w<W.length;w++)for(let i=0;i<6;i++)if(!S.done[key(w,i)])return[w,i];return null};
+sel=(nextP()||[W.length-1])[0];
+
+function hero(){
+  const n=Object.keys(S.done).filter(k=>/^w\d+d\d$/.test(k)).length,pc=Math.round(n/TOTAL*100);
+  $('pct').textContent=pc;$('pbar').style.width=pc+'%';$('count').textContent=n+' de '+TOTAL+' sesiones completadas';
+  const p=nextP(),r=$('tRes');
+  if(!p){$('tWhen').textContent='Plan completo';$('tText').textContent='Terminaste todas las sesiones. Es momento de tu siguiente proyecto.';r.hidden=true;$('tDone').hidden=true;return}
+  const [w,i]=p,it=W[w].d[i];$('tDone').hidden=false;
+  $('tWhen').textContent='Semana '+(w+1)+' · '+DN[i]+' · '+W[w].p;
+  $('tText').textContent=it[0];
+  if(it[1]){r.hidden=false;r.href=R[it[1]][1];r.textContent='Abrir '+R[it[1]][0]+' ↗'}else r.hidden=true;
+}
+function chips(){
+  $('chips').innerHTML=W.map((w,x)=>{const n=w.d.filter((_,i)=>S.done[key(x,i)]).length;
+    return '<button class="chip" data-w="'+x+'" aria-current="'+(x===sel)+'"><span>'+(x<10?'Semana '+(x+1):'Certif.')+'</span><small>'+n+' de 6</small><span class="mini"><i style="width:'+(n/6*100)+'%"></i></span></button>'}).join('');
+}
+function week(){
+  const w=W[sel];$('wTitle').textContent=(sel<10?'Semana '+(sel+1)+' · ':'')+w.p;$('wGoal').textContent=w.g;
+  $('prev').disabled=sel===0;$('next').disabled=sel===W.length-1;
+  $('days').innerHTML=w.d.map((it,i)=>{const k=key(sel,i),d=S.done[k],has=S.notes[k];
+    return '<li class="day'+(d?' done':'')+'" data-k="'+k+'"><button class="chk" aria-pressed="'+!!d+'" aria-label="Marcar '+DN[i]+' como hecho">'+ico+'</button><div><span class="dn">'+DN[i]+(i===5?' · proyecto':'')+'</span><p class="txt">'+esc(it[0])+'</p><div class="meta">'+
+    (it[1]?'<a href="'+R[it[1]][1]+'" target="_blank" rel="noopener">'+esc(R[it[1]][0])+' ↗</a>':'')+
+    '<button class="nb">'+(open[k]?'Ocultar nota':has?'Ver nota':'Agregar nota')+'</button>'+(d?'<span>Hecho el '+esc(fmt(d))+'</span>':'')+'</div>'+
+    (open[k]?'<textarea placeholder="Qué aprendiste, dudas, qué sigue…" aria-label="Nota de '+DN[i]+'"></textarea>':'')+'</div></li>'}).join('');
+  $('days').querySelectorAll('textarea').forEach(t=>{t.value=S.notes[t.closest('li').dataset.k]||''});
+}
+function render(){hero();chips();week()}
+
+let ref=null,FB=null,saving=false,dirty=false,st=0;
+const sync=t=>{$('sync').textContent=t};
+const saveLocal=()=>{try{localStorage.setItem('planAgentes',JSON.stringify(S))}catch(e){}};
+function changed(){saveLocal();if(!ref)return;dirty=true;clearTimeout(st);st=setTimeout(flush,700)}
+async function flush(){
+  if(!ref||saving)return;saving=true;sync('Guardando…');
+  while(dirty){dirty=false;const body={done:{...S.done},notes:{...S.notes},updated:new Date().toISOString()};
+    try{await FB.setDoc(ref,body)}catch(e){sync('Sin conexión: se guardó en el teléfono y se sincroniza al volver la red');saving=false;return}}
+  saving=false;sync('Avance sincronizado entre tus dispositivos');
+}
+function toggle(k){if(S.done[k])delete S.done[k];else S.done[k]=today();render();changed()}
+
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){sel=+b.dataset.w;chips();week()}});
+$('prev').onclick=()=>{if(sel>0){sel--;chips();week()}};
+$('next').onclick=()=>{if(sel<W.length-1){sel++;chips();week()}};
+$('days').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const k=li.dataset.k;
+  if(e.target.closest('.chk'))toggle(k);
+  else if(e.target.closest('.nb')){open[k]=!open[k];week();if(open[k])li.parentNode.querySelector('li[data-k="'+k+'"] textarea')?.focus()}});
+$('days').addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const k=e.target.closest('li').dataset.k,v=e.target.value;if(v.trim())S.notes[k]=v;else delete S.notes[k];changed()});
+$('tDone').onclick=()=>{const p=nextP();if(p){toggle(key(p[0],p[1]));sel=(nextP()||[sel])[0];chips();week()}};
+
+const B=[['Repaso',10,'relee las notas de la sesión anterior'],['Teoría',35,'video, lección o artículo del día'],['Práctica',65,'escribe código y repite los ejercicios'],['Bitácora',10,'anota qué aprendiste y qué sigue']];
+let T={i:0,left:600,run:false,end:0,iv:0};
+function drawT(){const m=Math.floor(T.left/60),s=T.left%60;$('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  $('blk').innerHTML=esc(B[T.i][0])+' <span>· '+esc(B[T.i][2])+'</span>';$('play').textContent=T.run?'Pausar':'Iniciar';
+  $('segs').innerHTML=B.map((b,x)=>'<i style="flex:'+b[1]+'"><b style="width:'+(x<T.i?100:x>T.i?0:(1-T.left/(b[1]*60))*100)+'%"></b></i>').join('');}
+$('segl').innerHTML=B.map(b=>'<span style="flex:'+b[1]+'">'+b[0]+' '+b[1]+'′</span>').join('');
+function tick(){T.left=Math.max(0,Math.round((T.end-Date.now())/1000));if(T.left===0){if(T.i<B.length-1){T.i++;T.left=B[T.i][1]*60;T.end=Date.now()+T.left*1000}else{T.run=false;clearInterval(T.iv);sync('Sesión de 2 horas terminada. Marca tu avance.')}}drawT()}
+function play(){T.run=!T.run;clearInterval(T.iv);if(T.run){T.end=Date.now()+T.left*1000;T.iv=setInterval(tick,1000)}drawT()}
+$('play').onclick=play;
+$('skip').onclick=()=>{if(T.i<B.length-1){T.i++;T.left=B[T.i][1]*60;T.end=Date.now()+T.left*1000;drawT()}};
+$('reset').onclick=()=>{clearInterval(T.iv);T={i:0,left:600,run:false,end:0,iv:0};drawT()};
+$('tGo').onclick=()=>{$('timer').scrollIntoView({behavior:'smooth'});if(!T.run)play()};
+render();drawT();
+
+const clean=d=>{const dn={},nt={};for(const[k,v]of Object.entries(d.done||{}))if(/^w\d+d\d$/.test(k)&&typeof v==='string')dn[k]=v;for(const[k,v]of Object.entries(d.notes||{}))if(/^w\d+d\d$/.test(k)&&typeof v==='string')nt[k]=v;return{done:dn,notes:nt}};
+(async()=>{
+  const cfg=window.FIREBASE_CONFIG;
+  if(!cfg||!cfg.apiKey){sync('Tu avance se guarda en este dispositivo');return}
+  try{
+    const V='https://www.gstatic.com/firebasejs/10.12.2/';
+    const [app,au,fs]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
+    const fa=app.initializeApp(cfg),auth=au.getAuth(fa),db=fs.initializeFirestore(fa,{localCache:fs.persistentLocalCache()});
+    FB={setDoc:fs.setDoc};let unsub=null;
+    const prov=new au.GoogleAuthProvider();
+    $('login').onclick=async()=>{try{await au.signInWithPopup(auth,prov)}catch(e){if(e&&/popup/.test(e.code||''))au.signInWithRedirect(auth,prov);else sync('No se pudo entrar: '+(e.code||'error'))}};
+    $('logout').onclick=()=>au.signOut(auth);
+    au.getRedirectResult(auth).catch(()=>{});
+    au.onAuthStateChanged(auth,u=>{
+      if(unsub){unsub();unsub=null}ref=null;
+      $('login').hidden=!!u;$('logout').hidden=!u;
+      if(!u){sync('Tu avance se guarda en este dispositivo. Entra con Google para sincronizarlo');return}
+      ref=fs.doc(db,'progreso',u.uid);sync('Sincronizando como '+(u.email||'tu cuenta')+'…');
+      unsub=fs.onSnapshot(ref,s=>{
+        if(dirty||saving)return;
+        if(s.exists()){const first=!Object.keys(S.done).length;const c=clean(s.data()||{});
+          // une lo local con lo de la nube la primera vez
+          if(first){S=c;sel=(nextP()||[W.length-1])[0]}else{S={done:{...S.done,...c.done},notes:{...S.notes,...c.notes}};if(JSON.stringify(S)!==JSON.stringify(c)){dirty=true;flush()}}
+          render();saveLocal();
+          if(!s.metadata.hasPendingWrites)sync('Avance sincronizado como '+(u.email||'tu cuenta'))}
+        else if(!s.metadata.fromCache){dirty=true;flush()}
+      },e=>sync('No se pudo leer la nube ('+(e.code||'error')+'); tu avance queda en el teléfono'));
+    });
+  }catch(e){sync('Tu avance se guarda en este dispositivo')}
+})();
+let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
+$('inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('inst').hidden=true};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
