@@ -300,7 +300,7 @@ $('play').onclick=play;
 $('skip').onclick=()=>{if(T.i<B.length-1){T.i++;T.left=B[T.i][1]*60;T.end=Date.now()+T.left*1000;drawT()}};
 $('reset').onclick=()=>{clearInterval(T.iv);T={i:0,left:600,run:false,end:0,iv:0};drawT()};
 $('tGo').onclick=()=>{$('timer').scrollIntoView({behavior:'smooth'});if(!T.run)play()};
-const APP_VERSION='1.6.1';
+const APP_VERSION='1.6.2';
 const wDone=w=>W[w].d.filter((_,i)=>S.done[key(w,i)]).length;
 function avance(){
   const n=doneN(S.done),pc=n/TOTAL,np=nextP();
@@ -377,7 +377,12 @@ const nextOf=d=>{for(let w=0;w<W.length;w++)for(let i=0;i<W[w].d.length;i++)if(!
     FB={setDoc:fs.setDoc};let unsub=null;
     const ADM=(window.ADMIN_EMAILS||[]).map(x=>String(x).toLowerCase());
     const prov=new au.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
-    const login=async()=>{$('gMsg').textContent='';try{await au.signInWithPopup(auth,prov)}catch(e){if(e&&/popup/.test(e.code||''))au.signInWithRedirect(auth,prov);else $('gMsg').textContent='No se pudo entrar ('+(e.code||'error')+'). Intenta de nuevo.'}};
+    const GERR={'auth/popup-blocked':'El navegador bloqueó la ventana de Google. Permite las ventanas emergentes para este sitio y vuelve a intentar.','auth/popup-closed-by-user':'Se cerró la ventana de Google antes de terminar. Vuelve a intentar y elige tu cuenta.','auth/cancelled-popup-request':'','auth/unauthorized-domain':'Este dominio no está autorizado en Firebase.','auth/network-request-failed':'Sin conexión a internet.','auth/operation-not-allowed':'El inicio con Google no está activado en Firebase.'};
+    let busy=false;
+    const login=async()=>{if(busy)return;busy=true;$('gLogin').disabled=true;$('gMsg').textContent='Abriendo la ventana de Google…';
+      try{await au.signInWithPopup(auth,prov);$('gMsg').textContent=''}
+      catch(e){const c=(e&&e.code)||'error';$('gMsg').textContent=(c in GERR?GERR[c]:'No se pudo entrar con Google ('+c+'). Prueba con tu correo y contraseña.')}
+      finally{busy=false;$('gLogin').disabled=false}};
     $('gLogin').onclick=login;$('aLogin').onclick=()=>{$('gate').hidden=false};
     const ERR={'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No hay una cuenta con ese correo. Crea una.','auth/email-already-in-use':'Ese correo ya tiene cuenta; entra con él o con Google.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/invalid-email':'Escribe un correo válido.','auth/missing-password':'Escribe tu contraseña.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos.','auth/network-request-failed':'Sin conexión a internet.'};
     const msg=(e,t)=>{$('gMsg').textContent=t||ERR[e&&e.code]||('No se pudo completar ('+((e&&e.code)||'error')+').')};
@@ -393,7 +398,7 @@ const nextOf=d=>{for(let w=0;w<W.length;w++)for(let i=0;i<W[w].d.length;i++)if(!
     $('eReset').onclick=async()=>{const m=$('eMail').value.trim();if(!m)return msg(null,'Escribe tu correo arriba y vuelve a tocar "Olvidé mi contraseña".');
       try{await au.sendPasswordResetEmail(auth,m);msg(null,'Te enviamos un correo a '+m+' para crear una contraseña nueva. Revisa también spam.')}catch(err){msg(err)}};
     $('logout').onclick=()=>au.signOut(auth);
-    au.getRedirectResult(auth).catch(()=>{});
+    au.getRedirectResult(auth).catch(e=>{if(e&&e.code)$('gMsg').textContent='No se pudo completar el inicio de sesión ('+e.code+').'});
     au.onAuthStateChanged(auth,u=>{
       if(unsub){unsub();unsub=null}ref=null;dirty=false;me=u;
       $('logout').hidden=!u;$('gate').hidden=!!u;$('admCard').hidden=true;$('admin').hidden=true;$('aLogin').hidden=!!u;$('accName').textContent=u?(u.displayName||pendingName||'Tu cuenta'):'Sin sesión';$('accMail').textContent=u?(u.email||'')+(u.emailVerified?'':' · correo sin verificar: revisa tu bandeja y abre el enlace que te enviamos'):'Inicia sesión para guardar tu avance en la nube.';
