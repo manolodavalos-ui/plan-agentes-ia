@@ -1,1 +1,5 @@
-{"version": "1.7.2", "fecha": "2026-12-22", "notas": "Videos complementarios en las lecciones"}
+{
+ "version": "1.8.0",
+ "fecha": "2026-12-22",
+ "notas": "Recordatorio de estudio opcional en Ajustes"
+}

@@ -122,6 +122,8 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .twk header{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.twk h4{margin:0;font-size:16px}.twk header span{color:var(--mut);font-size:14px}
 .twk ul{margin:10px 0 6px;padding:0;list-style:none;display:grid;gap:6px}.twk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}.twk li b{color:var(--ac)}.twk li.ok{color:var(--mut)}
 .go{background:none;color:var(--ac);padding:0;font-weight:700;min-height:40px}
+.dias{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.dias label{position:relative}.dias input{position:absolute;opacity:0;inset:0}.dias span{display:grid;place-items:center;min-width:38px;min-height:44px;border:1px solid var(--line);border-radius:12px;font-weight:600}.dias input:checked+span{background:var(--ac);color:#fff;border-color:var(--ac)}.dias input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.rhora{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:6px 0}.rhora input,.rhora select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;background:var(--panel);color:var(--ink)}
 .sets{display:grid;gap:14px;max-width:720px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}.card h3{font-size:20px;margin-bottom:8px}.accn{font-weight:600;margin:0}
 @media(max-width:560px){.avtop{grid-template-columns:1fr;justify-items:center}.stats{width:100%}}
 #admin{margin-top:10px}#admSum{margin-bottom:14px}
@@ -207,6 +209,13 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     <p class="accn" id="accName">Sin sesión</p><p class="mut" id="accMail"></p>
     <p class="mut" id="sync">Cargando tu avance…</p>
     <div class="row"><button class="pri" id="aLogin" hidden>Iniciar sesión con Google</button><button class="ghost" id="logout" hidden style="color:var(--ink)">Cerrar sesión</button></div>
+  </div>
+  <div class="card"><h3>Recordatorio de estudio</h3>
+    <p class="mut">Opcional. Elige los días y la hora que te acomoden y agrégalo a tu calendario. Lo puedes mover o borrar cuando quieras; tu avance no depende de fechas.</p>
+    <div class="dias" id="rDias"></div>
+    <div class="rhora"><label>Hora <input type="time" id="rHora" value="19:00"></label><label>Duración <select id="rDur"><option value="30">30 min</option><option value="60">1 hora</option><option value="90">1 h 30</option><option value="120" selected>2 horas</option></select></label></div>
+    <div class="row"><button class="pri" id="rGcal">Agregar a Google Calendar</button><button class="ghost" id="rIcs" style="color:var(--ink)">Otro calendario (.ics)</button></div>
+    <p class="mut" id="rMsg" role="status"></p>
   </div>
   <div class="card"><h3>Versión</h3>
     <p class="accn">Versión <span id="verNum">1.3.0</span></p><p class="mut" id="verNote"></p>
@@ -317,7 +326,24 @@ $('play').onclick=play;
 $('skip').onclick=()=>{if(T.i<B.length-1){T.i++;T.left=B[T.i][1]*60;T.end=Date.now()+T.left*1000;drawT()}};
 $('reset').onclick=()=>{clearInterval(T.iv);T={i:0,left:600,run:false,end:0,iv:0};drawT()};
 $('tGo').onclick=()=>{$('timer').scrollIntoView({behavior:'smooth'});if(!T.run)play()};
-const APP_VERSION='1.7.2';
+
+/* Recordatorio de estudio: opcional, sin horario fijo */
+(()=>{const RK='planAgentes:recordatorio',D=[['MO','L'],['TU','M'],['WE','M'],['TH','J'],['FR','V'],['SA','S'],['SU','D']],N=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+let r={dias:['MO','TU','WE','TH','FR'],hora:'19:00',dur:120};try{Object.assign(r,JSON.parse(localStorage.getItem(RK)||'{}'))}catch(e){}
+$('rDias').innerHTML=D.map(([c,l],i)=>`<label title="${N[i]}"><input type="checkbox" value="${c}" aria-label="${N[i]}"${r.dias.includes(c)?' checked':''}><span>${l}</span></label>`).join('');
+$('rHora').value=r.hora;$('rDur').value=String(r.dur);
+const read=()=>{r={dias:[...$('rDias').querySelectorAll('input:checked')].map(x=>x.value),hora:$('rHora').value||'19:00',dur:+$('rDur').value};try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}return r};
+['change','input'].forEach(ev=>$('rDias').addEventListener(ev,read));$('rHora').onchange=read;$('rDur').onchange=read;
+const p2=n=>String(n).padStart(2,'0'),stamp=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(d.getHours())+p2(d.getMinutes())+'00';
+function first(){const js=['SU','MO','TU','WE','TH','FR','SA'],[h,m]=r.hora.split(':').map(Number),d=new Date();d.setSeconds(0,0);for(let k=0;k<8;k++){const x=new Date(d);x.setDate(d.getDate()+k);x.setHours(h,m,0,0);if(r.dias.includes(js[x.getDay()])&&x>new Date())return x}return null}
+function ev(){read();if(!r.dias.length){$('rMsg').textContent='Elige al menos un día.';return null}const a=first(),b=new Date(a.getTime()+r.dur*6e4),url=location.href.split('#')[0];
+return{a,b,rr:'RRULE:FREQ=WEEKLY;BYDAY='+r.dias.join(','),t:'Estudio: Plan de agentes IA',d:'Tu sesión del día te espera en la app: '+url+'\nSi hoy no se puede, no pasa nada: tu avance no depende de fechas.',url}}
+$('rGcal').onclick=()=>{const e=ev();if(!e)return;const tz=Intl.DateTimeFormat().resolvedOptions().timeZone,q=new URLSearchParams({action:'TEMPLATE',text:e.t,details:e.d,dates:stamp(e.a)+'/'+stamp(e.b),ctz:tz,recur:e.rr});window.open('https://calendar.google.com/calendar/render?'+q,'_blank','noopener');$('rMsg').textContent='Se abrió Google Calendar: revisa y toca Guardar.'};
+$('rIcs').onclick=()=>{const e=ev();if(!e)return;const tz=Intl.DateTimeFormat().resolvedOptions().timeZone,esc=x=>x.replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Plan agentes IA//ES','BEGIN:VEVENT','UID:estudio-'+Date.now()+'@plan-agentes-ia','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID='+tz+':'+stamp(e.a),'DTEND;TZID='+tz+':'+stamp(e.b),e.rr,'SUMMARY:'+esc(e.t),'DESCRIPTION:'+esc(e.d),'URL:'+e.url,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(e.t),'TRIGGER:-PT10M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download='recordatorio-estudio.ics';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('rMsg').textContent='Abre el archivo descargado para agregarlo a tu calendario.'};
+})();
+const APP_VERSION='1.8.0';
 const wDone=w=>W[w].d.filter((_,i)=>S.done[key(w,i)]).length;
 function avance(){
   const n=doneN(S.done),pc=n/TOTAL,np=nextP();

@@ -1,4 +1,4 @@
-const CACHE = 'plan-agentes-1.7.2';
+const CACHE = 'plan-agentes-1.8.0';
 const SHELL = ['./', 'index.html', 'config.js', 'curso.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
