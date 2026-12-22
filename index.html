@@ -84,7 +84,32 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 textarea{width:100%;min-height:84px;margin-top:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:16px;resize:vertical}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;color:var(--mut);font-size:14px}
 .foot button{background:var(--ink);color:var(--bg)}
-#admin{margin-top:40px}.scroll{overflow-x:auto}
+.view[hidden]{display:none}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px #0b1f4b14}
+.tabs button{position:relative;background:none;border-radius:0;min-height:64px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--mut);padding:6px 0}
+.tabs button[aria-current=page]{color:var(--ac)}.tabs svg{width:24px;height:24px}
+.dot{position:absolute;top:10px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.mut{color:var(--mut);margin:4px 0}.sh{margin:36px 0 14px}
+.avtop{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.ringbox{position:relative;max-width:220px}.ring{width:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:12}.rbg{stroke:var(--line)}.rfg{stroke:var(--ac);stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .8s}
+.rtxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.rtxt b{font:700 clamp(34px,6vw,44px)/1 "Red Hat Display",sans-serif}.rtxt span{color:var(--mut);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stat b{display:block;font:700 28px/1.1 "Red Hat Display",sans-serif}.stat span{color:var(--mut);font-size:14px}
+.phb{display:grid;gap:12px}.ph{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.ph header{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.ph h4{margin:0;font-size:16px}.ph .num{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ph p{margin:2px 0 10px;color:var(--mut);font-size:14px}.ph .mini{display:block;height:8px}
+.heat{display:grid;gap:6px}.hrow{display:grid;grid-template-columns:64px repeat(6,minmax(0,1fr));gap:6px;align-items:center;background:none;padding:0;min-height:36px;border-radius:8px;color:var(--ink);font-weight:500;font-size:13px;text-align:left}
+.hrow i{height:28px;border-radius:6px;background:var(--line)}.hrow i.d{background:var(--ac)}.hrow i.n{background:transparent;outline:2px solid var(--ac);outline-offset:-2px}
+.hhead{display:grid;grid-template-columns:64px repeat(6,minmax(0,1fr));gap:6px;font-size:12px;color:var(--mut);text-align:center}
+.tph{margin-bottom:28px}.tph h3{margin-bottom:4px}.tph>p{color:var(--mut);margin:0 0 12px}
+.twk{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.twk header{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.twk h4{margin:0;font-size:16px}.twk header span{color:var(--mut);font-size:14px}
+.twk ul{margin:10px 0 6px;padding:0;list-style:none;display:grid;gap:6px}.twk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}.twk li b{color:var(--ac)}.twk li.ok{color:var(--mut)}
+.go{background:none;color:var(--ac);padding:0;font-weight:700;min-height:40px}
+.sets{display:grid;gap:14px;max-width:720px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}.card h3{font-size:20px;margin-bottom:8px}.accn{font-weight:600;margin:0}
+@media(max-width:560px){.avtop{grid-template-columns:1fr;justify-items:center}.stats{width:100%}}
+#admin{margin-top:10px}.scroll{overflow-x:auto}
 .tbl{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:15px}
 .tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}.tbl th{font-size:13px;color:var(--mut);font-weight:600}.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
 #gate{position:fixed;inset:0;z-index:20;background:var(--band);color:#fff;display:grid;place-items:center;padding:24px}#gate[hidden]{display:none}
@@ -94,6 +119,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;border:1.5px solid var(--line
 </style>
 </head>
 <body>
+<div class="view" id="vPlan">
 <header class="band hero"><div class="in">
   <div>
     <h1>Plan de agentes IA con Claude</h1>
@@ -125,14 +151,52 @@ textarea{width:100%;min-height:84px;margin-top:8px;border:1.5px solid var(--line
   <div class="chips" id="chips" aria-label="Semanas"></div>
   <div class="whead"><div><h3 id="wTitle"></h3><p id="wGoal"></p></div><div class="nav"><button id="prev" aria-label="Semana anterior">‹</button><button id="next" aria-label="Semana siguiente">›</button></div></div>
   <ol id="days"></ol>
+</div></main>
+</div>
+
+<div class="view" id="vAvance" hidden>
+<section class="band hero"><div class="in"><h1>Tu avance</h1><p class="sub" id="avSub"></p></div></section>
+<section class="band"><div class="in">
+  <div class="avtop">
+    <div class="ringbox"><svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="50" class="rbg"/><circle cx="60" cy="60" r="50" class="rfg" id="ringFg"/></svg><div class="rtxt"><b id="rPct">0%</b><span>del plan</span></div></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <h3 class="sh">Por fase y objetivo</h3>
+  <div id="phBars" class="phb"></div>
+  <h3 class="sh">Mapa de sesiones</h3>
+  <p class="mut">Cada cuadro es una sesión. Toca una semana para abrirla.</p>
+  <div id="heat" class="heat"></div>
+</div></section>
+</div>
+
+<div class="view" id="vTemas" hidden>
+<section class="band hero"><div class="in"><h1>Objetivos y temas</h1><p class="sub">Qué aprendes en cada fase, semana por semana</p></div></section>
+<section class="band"><div class="in" id="temasList"></div></section>
+</div>
+
+<div class="view" id="vAjustes" hidden>
+<section class="band hero"><div class="in"><h1>Configuración</h1><p class="sub">Cuenta, versión y actualizaciones</p></div></section>
+<section class="band"><div class="in sets">
+  <div class="card"><h3>Cuenta</h3>
+    <p class="accn" id="accName">Sin sesión</p><p class="mut" id="accMail"></p>
+    <p class="mut" id="sync">Cargando tu avance…</p>
+    <div class="row"><button class="pri" id="aLogin" hidden>Iniciar sesión con Google</button><button class="ghost" id="logout" hidden style="color:var(--ink)">Cerrar sesión</button></div>
+  </div>
+  <div class="card"><h3>Versión</h3>
+    <p class="accn">Versión <span id="verNum">1.3.0</span></p><p class="mut" id="verNote"></p>
+    <div class="row"><button class="pri" id="upd">Buscar actualización</button><button id="inst" hidden class="ghost" style="color:var(--ink)">Instalar app</button></div>
+    <p class="mut" id="updMsg" role="status"></p>
+  </div>
+  <div class="card" id="admCard" hidden><h3>Administración</h3><p class="mut">Avance de todas las personas que toman el curso.</p><div class="row"><button class="pri" id="admBtn">Ver alumnos</button></div></div>
   <section id="admin" hidden>
     <div class="whead"><div><h3>Alumnos</h3><p id="admCount"></p></div><button class="ghost" style="color:var(--ink)" onclick="document.getElementById('admin').hidden=true">Cerrar</button></div>
     <div class="scroll"><table class="tbl"><thead><tr><th>Alumno</th><th>Correo</th><th class="num">Avance</th><th>Va en</th><th>Última actividad</th></tr></thead><tbody id="admBody"></tbody></table></div>
   </section>
-</div></main>
+</div></section>
+</div>
 <div id="gate" hidden><div class="gcard"><h2>Plan de agentes IA con Claude</h2><p>Entra con tu cuenta de Google para guardar tu avance y retomarlo en cualquier dispositivo. Cada persona tiene su propio progreso y sus notas.</p><button class="pri" id="gLogin">Entrar con Google</button><p id="gMsg" role="alert"></p></div></div>
 
-<footer class="band" style="padding-top:0"><div class="in foot"><span id="sync">Cargando tu avance…</span><span class="acct"><button id="inst" hidden>Instalar app</button><button id="admBtn" hidden>Ver alumnos</button><button id="logout" hidden class="ghost" style="color:var(--ink)">Salir</button></span></div></footer>
+<nav class="tabs" aria-label="Menú"><button data-v="plan" aria-label="Plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>Plan</span></button><button data-v="avance" aria-label="Avance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></svg><span>Avance</span></button><button data-v="temas" aria-label="Temas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg><span>Temas</span></button><button data-v="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Ajustes</span><i class=dot id=updDot hidden></i></button></nav>
 
 <script src="config.js"></script>
 <script>
@@ -187,7 +251,7 @@ function week(){
     (open[k]?'<textarea placeholder="Qué aprendiste, dudas, qué sigue…" aria-label="Nota de '+DN[i]+'"></textarea>':'')+'</div></li>'}).join('');
   $('days').querySelectorAll('textarea').forEach(t=>{t.value=S.notes[t.closest('li').dataset.k]||''});
 }
-function render(){hero();chips();week()}
+function render(){hero();chips();week();avance();temas()}
 
 let ref=null,FB=null,saving=false,dirty=false,st=0,LK='planAgentes',me=null;
 const sync=t=>{$('sync').textContent=t};
@@ -224,7 +288,51 @@ $('play').onclick=play;
 $('skip').onclick=()=>{if(T.i<B.length-1){T.i++;T.left=B[T.i][1]*60;T.end=Date.now()+T.left*1000;drawT()}};
 $('reset').onclick=()=>{clearInterval(T.iv);T={i:0,left:600,run:false,end:0,iv:0};drawT()};
 $('tGo').onclick=()=>{$('timer').scrollIntoView({behavior:'smooth'});if(!T.run)play()};
-render();drawT();
+const APP_VERSION='1.3.0';
+const OBJ={'Fase 1 · Fundamentos':'Escribir prompts claros y estructurados, la base de todo agente.','Fase 2 · Claude API':'Dominar la API: conversaciones, evaluaciones, herramientas y RAG.','Fase 3 · MCP y Claude Code':'Conectar Claude con tus sistemas y delegar trabajo en subagentes.','Fase 4 · Multiagente':'Construir agentes con el Agent SDK y coordinarlos entre sí.','Fase 5 · Operación':'Que tus sistemas sean confiables, baratos y seguros en producción.','Fase 6 · Proyecto final':'Un sistema multiagente real, de punta a punta, listo para tu portafolio.','Certificación (opcional)':'Prepararte para la Claude Certified Architect – Foundations.'};
+const PH=[...new Set(W.map(w=>w.p))].map(p=>({p,o:OBJ[p]||'',w:W.map((x,i)=>x.p===p?i:-1).filter(i=>i>=0)}));
+const wDone=w=>W[w].d.filter((_,i)=>S.done[key(w,i)]).length;
+function avance(){
+  const n=doneN(S.done),pc=n/TOTAL,np=nextP();
+  $('ringFg').style.strokeDashoffset=String(314.16*(1-pc));$('rPct').textContent=Math.round(pc*100)+'%';
+  const ds=Object.values(S.done).filter(v=>typeof v==='string').sort(),last=ds[ds.length-1],days=new Set(ds).size;
+  $('avSub').textContent=n?'Llevas '+n+' de '+TOTAL+' sesiones':'Aún no marcas sesiones; empieza por la semana 1';
+  const st=[[n,'sesiones hechas'],[TOTAL-n,'por hacer'],[np?'Sem. '+(np[0]+1):'Listo','vas en'],[days,days===1?'día de estudio':'días de estudio']];
+  $('stats').innerHTML=st.map(x=>'<div class="stat"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join('')+(last?'<p class="mut" style="grid-column:1/-1">Última sesión: '+esc(fmt(last))+'</p>':'');
+  $('phBars').innerHTML=PH.map(f=>{const tot=f.w.length*6,d=f.w.reduce((a,w)=>a+wDone(w),0);
+    return '<div class="ph"><header><h4>'+esc(f.p)+'</h4><span class="num">'+d+' de '+tot+'</span></header><p>'+esc(f.o)+'</p><span class="mini"><i style="width:'+(d/tot*100)+'%"></i></span></div>'}).join('');
+  $('heat').innerHTML='<div class="hhead"><span></span>'+DN.map(d=>'<span>'+d+'</span>').join('')+'</div>'+W.map((w,x)=>'<button class="hrow" data-w="'+x+'" aria-label="Abrir semana '+(x+1)+'"><span>'+(x<10?'Sem. '+(x+1):'Certif.')+'</span>'+w.d.map((_,i)=>'<i class="'+(S.done[key(x,i)]?'d':np&&np[0]===x&&np[1]===i?'n':'')+'"></i>').join('')+'</button>').join('');
+}
+function temas(){
+  $('temasList').innerHTML=PH.map(f=>'<div class="tph"><h3>'+esc(f.p)+'</h3><p>'+esc(f.o)+'</p>'+f.w.map(w=>'<div class="twk"><header><h4>'+(w<10?'Semana '+(w+1)+' · ':'')+esc(W[w].g)+'</h4><span>'+wDone(w)+' de 6</span></header><ul>'+W[w].d.map((it,i)=>{const ok=S.done[key(w,i)];return '<li class="'+(ok?'ok':'')+'"><b>'+(ok?'✓':'·')+'</b><span>'+DN[i]+': '+esc(it[0])+'</span></li>'}).join('')+'</ul><button class="go" data-w="'+w+'">Ir a esta semana →</button></div>').join('')+'</div>').join('');
+}
+const VIEWS=['plan','avance','temas','ajustes'];
+function show(v){if(!VIEWS.includes(v))v='plan';for(const x of VIEWS)$('v'+x[0].toUpperCase()+x.slice(1)).hidden=x!==v;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));window.scrollTo(0,0)}
+function goWeek(w){sel=w;chips();week();if(location.hash!=='#plan')location.hash='plan';else show('plan')}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(location.hash==='#'+b.dataset.v)show(b.dataset.v);else location.hash=b.dataset.v}});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('heat').addEventListener('click',e=>{const b=e.target.closest('.hrow');if(b)goWeek(+b.dataset.w)});
+$('temasList').addEventListener('click',e=>{const b=e.target.closest('.go');if(b)goWeek(+b.dataset.w)});
+$('verNum').textContent=APP_VERSION;
+const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false};
+async function remoteVer(){const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
+async function checkUpd(manual){
+  try{const v=await remoteVer(),nv=String(v.version||'');
+    if(v.fecha&&!newer(nv,APP_VERSION))$('verNote').textContent='Publicada el '+fmt(String(v.fecha))+(v.notas?' · '+String(v.notas):'');
+    if(newer(nv,APP_VERSION)){$('updDot').hidden=false;$('updMsg').textContent='Hay una versión nueva ('+nv+'). Toca el botón para instalarla.';$('upd').textContent='Actualizar a '+nv;$('upd').dataset.go='1';return}
+    if(manual)$('updMsg').textContent='Ya tienes la versión más reciente.';
+  }catch(e){if(manual)$('updMsg').textContent='No se pudo revisar; verifica tu conexión.'}
+}
+$('upd').onclick=async()=>{
+  if($('upd').dataset.go!=='1'){$('updMsg').textContent='Buscando…';return checkUpd(true)}
+  $('updMsg').textContent='Actualizando…';
+  try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update();if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
+  location.reload();
+};
+checkUpd(false);
+$('accName').textContent='Sin cuenta';$('accMail').textContent='Las cuentas se activan cuando se configure Firebase.';
+render();drawT();show(location.hash.slice(1));
 
 const clean=d=>{const dn={},nt={};for(const[k,v]of Object.entries(d.done||{}))if(/^w\d+d\d$/.test(k)&&typeof v==='string')dn[k]=v;for(const[k,v]of Object.entries(d.notes||{}))if(/^w\d+d\d$/.test(k)&&typeof v==='string')nt[k]=v;return{done:dn,notes:nt}};
 const nextOf=d=>{for(let w=0;w<W.length;w++)for(let i=0;i<6;i++)if(!d[key(w,i)])return'Semana '+(w+1)+' · '+DN[i];return'Terminado'};
@@ -240,19 +348,19 @@ const nextOf=d=>{for(let w=0;w<W.length;w++)for(let i=0;i<6;i++)if(!d[key(w,i)])
     const ADM=(window.ADMIN_EMAILS||[]).map(x=>String(x).toLowerCase());
     const prov=new au.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
     const login=async()=>{$('gMsg').textContent='';try{await au.signInWithPopup(auth,prov)}catch(e){if(e&&/popup/.test(e.code||''))au.signInWithRedirect(auth,prov);else $('gMsg').textContent='No se pudo entrar ('+(e.code||'error')+'). Intenta de nuevo.'}};
-    $('gLogin').onclick=login;
+    $('gLogin').onclick=login;$('aLogin').onclick=login;
     $('logout').onclick=()=>au.signOut(auth);
     au.getRedirectResult(auth).catch(()=>{});
     au.onAuthStateChanged(auth,u=>{
       if(unsub){unsub();unsub=null}ref=null;dirty=false;me=u;
-      $('logout').hidden=!u;$('gate').hidden=!!u;$('admBtn').hidden=true;$('admin').hidden=true;
+      $('logout').hidden=!u;$('gate').hidden=!!u;$('admCard').hidden=true;$('admin').hidden=true;$('aLogin').hidden=!!u;$('accName').textContent=u?(u.displayName||'Tu cuenta'):'Sin sesión';$('accMail').textContent=u?(u.email||''):'Inicia sesión para guardar tu avance en la nube.';
       if(!u){LK='planAgentes';S={done:{},notes:{}};$('who').textContent='';render();sync('Entra con Google para ver tu avance');return}
       LK='planAgentes:'+u.uid;
       const local=loadLocal(LK),anon=!local&&loadLocal('planAgentes');
       if(anon){try{localStorage.removeItem('planAgentes')}catch(e){}}
       S=local||anon||{done:{},notes:{}};sel=(nextP()||[W.length-1])[0];render();
       $('who').textContent='Hola, '+((u.displayName||u.email||'').split(' ')[0]);
-      if(u.email&&ADM.includes(u.email.toLowerCase()))$('admBtn').hidden=false;
+      if(u.email&&ADM.includes(u.email.toLowerCase()))$('admCard').hidden=false;
       ref=fs.doc(db,'progreso',u.uid);sync('Sincronizando…');let first=true,migrate=!!anon;
       unsub=fs.onSnapshot(ref,s=>{
         if(dirty||saving)return;
