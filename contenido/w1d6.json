@@ -1,0 +1,69 @@
+{
+ "titulo": "Proyecto: 5 prompts para un caso de tu trabajo",
+ "leccion": [
+  "Hoy aplicas todo lo de la semana a un caso real. Elige una tarea de tu negocio que repitas seguido, por ejemplo responder dudas de clientes, describir productos o resumir pólizas.",
+  "Escribirás 5 versiones del prompt, de la más simple a la más completa, y compararás las respuestas con criterios claros. Así practicas el ciclo Descripción ↔ Discernimiento con evidencia.",
+  "Al final tendrás tu primer prompt de calidad listo para reutilizar, y la base de las evaluaciones que verás en la semana 2."
+ ],
+ "diagrama": {
+  "titulo": "Ruta del proyecto",
+  "tipo": "flujo",
+  "nodos": [
+   "Elige la tarea",
+   "Define 3 criterios de calidad",
+   "Escribe 5 versiones del prompt",
+   "Ejecuta y califica de 1 a 5",
+   "Elige la mejor y anota por qué"
+  ]
+ },
+ "codigo": {
+  "titulo": "Compara varias versiones de un prompt",
+  "lenguaje": "python",
+  "texto": "import anthropic\nclient = anthropic.Anthropic()\n\nversiones = {\n    \"v1 simple\": \"Describe este producto: aceite 1 L\",\n    \"v2 con rol\": \"Eres redactor de una tienda. Describe: aceite 1 L\",\n    # agrega v3, v4 y v5 con XML, ejemplos y formato\n}\n\nfor nombre, prompt in versiones.items():\n    r = client.messages.create(model=\"claude-sonnet-5-6\", max_tokens=200,\n        messages=[{\"role\": \"user\", \"content\": prompt}])\n    print(f\"--- {nombre} ---\\n{r.content[0].text}\\n\")"
+ },
+ "quiz": [
+  {
+   "p": "¿Por qué definir criterios antes de comparar prompts?",
+   "op": [
+    "Para gastar menos",
+    "Para evaluar con evidencia y no por impresión",
+    "Porque la API lo exige",
+    "Para usar menos tokens"
+   ],
+   "ok": 1,
+   "exp": "Criterios claros convierten la comparación en una evaluación objetiva."
+  },
+  {
+   "p": "¿Qué competencia de AI Fluency practicas al calificar las respuestas?",
+   "op": [
+    "Delegación",
+    "Discernimiento",
+    "Agencia",
+    "Automatización"
+   ],
+   "ok": 1,
+   "exp": "Evaluar críticamente lo que produce la IA es Discernimiento."
+  }
+ ],
+ "tarjetas": [
+  {
+   "f": "Criterio de calidad",
+   "a": "Regla concreta para juzgar una respuesta: exactitud, tono, extensión, formato."
+  },
+  {
+   "f": "Iteración",
+   "a": "Mejorar el prompt en pasos pequeños y medir cada cambio."
+  }
+ ],
+ "ejercicio": {
+  "enunciado": "Entrega: tus 5 prompts, la calificación de cada uno en tus 3 criterios y una nota con el prompt ganador y por qué ganó.",
+  "pistas": [
+   "v1 simple, v2 con rol, v3 con datos en XML, v4 con ejemplos, v5 con formato y permiso de decir 'no sé'.",
+   "Califica de 1 a 5 en cada criterio y suma.",
+   "Guarda el prompt ganador: lo reutilizarás en la semana 2."
+  ]
+ },
+ "id": "w1d6",
+ "actualizado": "2026-12-22",
+ "video": "media/w1d6.mp4"
+}

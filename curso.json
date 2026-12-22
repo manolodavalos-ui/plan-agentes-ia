@@ -1,6 +1,6 @@
 {
- "version": "2026.12.1",
- "actualizado": "2026-12-21",
+ "version": "2026.12.2",
+ "actualizado": "2026-12-22",
  "recursos": {
   "docs": {
    "nombre": "Docs de Claude",
@@ -96,42 +96,48 @@
      "dia": "Lun",
      "tema": "Instalar Python y VS Code, crear la API key con límite de gasto e inscribirte en Anthropic Academy",
      "recurso": "docs",
-     "proyecto": false
+     "proyecto": false,
+     "material": "contenido/w1d1.json"
     },
     {
      "id": "w1d2",
      "dia": "Mar",
      "tema": "AI Fluency: módulos 1 y 2",
      "recurso": "aca",
-     "proyecto": false
+     "proyecto": false,
+     "material": "contenido/w1d2.json"
     },
     {
      "id": "w1d3",
      "dia": "Mié",
      "tema": "Terminar AI Fluency y obtener el certificado",
      "recurso": "aca",
-     "proyecto": false
+     "proyecto": false,
+     "material": "contenido/w1d3.json"
     },
     {
      "id": "w1d4",
      "dia": "Jue",
      "tema": "Tutorial de prompts, capítulos 1–4: estructura, claridad y roles",
      "recurso": "tut",
-     "proyecto": false
+     "proyecto": false,
+     "material": "contenido/w1d4.json"
     },
     {
      "id": "w1d5",
      "dia": "Vie",
      "tema": "Tutorial de prompts, capítulos 5–9: XML, ejemplos y razonamiento paso a paso",
      "recurso": "tut",
-     "proyecto": false
+     "proyecto": false,
+     "material": "contenido/w1d5.json"
     },
     {
      "id": "w1d6",
      "dia": "Sáb",
      "tema": "Proyecto: 5 prompts para un caso de tu trabajo y comparar resultados",
      "recurso": null,
-     "proyecto": true
+     "proyecto": true,
+     "material": "contenido/w1d6.json"
     }
    ]
   },
@@ -637,6 +643,11 @@
   }
  ],
  "novedades": [
+  {
+   "fecha": "2026-12-22",
+   "version": "2026.12.2",
+   "texto": "Semana 1 con material interactivo: video, lección, diagrama, código, quiz, tarjetas y ejercicio en cada sesión."
+  },
   {
    "fecha": "2026-12-21",
    "version": "2026.12.1",

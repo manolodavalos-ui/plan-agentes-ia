@@ -1,0 +1,81 @@
+{
+ "titulo": "AI Fluency: qué es y los tres modos de trabajar con IA",
+ "leccion": [
+  "AI Fluency es la capacidad de trabajar con sistemas de IA de forma efectiva, eficiente, ética y segura. El curso lo desarrollaron Anthropic y los profesores Rick Dakan y Joseph Feller.",
+  "Hay tres formas de colaborar con la IA: Automatización (la IA ejecuta una tarea que tú defines), Aumento (piensas y creas junto con la IA) y Agencia (configuras a la IA para que actúe por su cuenta en tareas futuras). Los agentes que vas a construir en este curso viven en el modo Agencia.",
+  "El marco se apoya en cuatro competencias, las 4D: Delegación, Descripción, Discernimiento y Diligencia. Hoy las conoces; mañana las profundizas."
+ ],
+ "diagrama": {
+  "titulo": "Los tres modos de colaborar con IA",
+  "tipo": "lista",
+  "nodos": [
+   "Automatización: la IA ejecuta una tarea definida",
+   "Aumento: tú y la IA piensan y crean juntos",
+   "Agencia: la IA actúa por su cuenta en tareas futuras"
+  ]
+ },
+ "quiz": [
+  {
+   "p": "Configurar a Claude para que revise tu correo cada mañana y te deje un resumen es un ejemplo de…",
+   "op": [
+    "Automatización",
+    "Aumento",
+    "Agencia",
+    "Discernimiento"
+   ],
+   "ok": 2,
+   "exp": "Agencia: configuras a la IA para que actúe por su cuenta en tareas futuras."
+  },
+  {
+   "p": "Hacer una lluvia de ideas con Claude para el nombre de un producto es…",
+   "op": [
+    "Automatización",
+    "Aumento",
+    "Agencia",
+    "Diligencia"
+   ],
+   "ok": 1,
+   "exp": "Aumento: los dos piensan y crean juntos en una colaboración de ida y vuelta."
+  },
+  {
+   "p": "¿Cuáles son las 4D del marco?",
+   "op": [
+    "Datos, Diseño, Desarrollo, Despliegue",
+    "Delegación, Descripción, Discernimiento, Diligencia",
+    "Decisión, Dirección, Detalle, Documentación",
+    "Definir, Dividir, Delegar, Decidir"
+   ],
+   "ok": 1,
+   "exp": "Delegación, Descripción, Discernimiento y Diligencia."
+  }
+ ],
+ "tarjetas": [
+  {
+   "f": "AI Fluency",
+   "a": "Trabajar con IA de forma efectiva, eficiente, ética y segura."
+  },
+  {
+   "f": "Automatización",
+   "a": "La IA ejecuta una tarea específica que tú defines."
+  },
+  {
+   "f": "Aumento",
+   "a": "Colaboración creativa de ida y vuelta entre tú y la IA."
+  },
+  {
+   "f": "Agencia",
+   "a": "Configuras a la IA para que trabaje de forma independiente en tareas futuras."
+  }
+ ],
+ "ejercicio": {
+  "enunciado": "Escribe tres tareas reales de tu trabajo: una para cada modo (Automatización, Aumento y Agencia). Guárdalas en tu nota del día.",
+  "pistas": [
+   "Automatización suele ser repetitiva y con reglas claras: clasificar, resumir, extraer datos.",
+   "Aumento es donde tu criterio importa: decidir, crear, planear.",
+   "Agencia implica que la IA actúe sin que estés presente: revisar, avisar, dar seguimiento."
+  ]
+ },
+ "id": "w1d2",
+ "actualizado": "2026-12-22",
+ "video": "media/w1d2.mp4"
+}

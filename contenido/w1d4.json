@@ -1,0 +1,89 @@
+{
+ "titulo": "Prompts claros: estructura, claridad, roles y datos",
+ "leccion": [
+  "Capítulo 1, estructura básica: una llamada a la API lleva un mensaje de usuario y, opcionalmente, un system prompt con instrucciones generales.",
+  "Capítulo 2, claro y directo: escribe como si le explicaras a un colega nuevo y brillante sin contexto. Si a esa persona le faltaría información, a Claude también.",
+  "Capítulo 3, roles: darle un rol a Claude ('eres un auditor de seguros con 20 años de experiencia') cambia el tono, el vocabulario y la precisión de la respuesta.",
+  "Capítulo 4, separar datos de instrucciones: envuelve los datos variables en etiquetas XML como <documento>…</documento> para que Claude no confunda el contenido con las órdenes."
+ ],
+ "diagrama": {
+  "titulo": "Anatomía de un buen prompt",
+  "tipo": "lista",
+  "nodos": [
+   "Rol (system): quién es Claude",
+   "Contexto: para qué y para quién",
+   "Tarea: qué debe hacer, en concreto",
+   "Datos: entre etiquetas XML",
+   "Formato: cómo quieres la respuesta"
+  ]
+ },
+ "codigo": {
+  "titulo": "Rol + datos separados con XML",
+  "lenguaje": "python",
+  "texto": "import anthropic\nclient = anthropic.Anthropic()\n\npoliza = \"Cobertura amplia, deducible 5%, vigencia anual...\"\n\nmsg = client.messages.create(\n    model=\"claude-sonnet-5-6\",\n    max_tokens=400,\n    system=\"Eres un asesor de seguros que explica en lenguaje sencillo.\",\n    messages=[{\"role\": \"user\", \"content\":\n        f\"<poliza>{poliza}</poliza>\\n\\n\"\n        \"Explica en 3 viñetas qué cubre esta póliza para un cliente sin experiencia.\"}],\n)\nprint(msg.content[0].text)"
+ },
+ "quiz": [
+  {
+   "p": "¿Para qué sirven las etiquetas XML en un prompt?",
+   "op": [
+    "Para que el código compile",
+    "Para separar los datos de las instrucciones",
+    "Para reducir el costo",
+    "Para activar el modo agente"
+   ],
+   "ok": 1,
+   "exp": "Delimitan claramente qué es dato y qué es instrucción."
+  },
+  {
+   "p": "¿Dónde va normalmente el rol de Claude?",
+   "op": [
+    "En el system prompt",
+    "En el nombre del archivo",
+    "En max_tokens",
+    "En la API key"
+   ],
+   "ok": 0,
+   "exp": "El system prompt define quién es Claude y cómo debe comportarse."
+  },
+  {
+   "p": "La regla del 'colega nuevo' dice que…",
+   "op": [
+    "Hay que usar palabras técnicas",
+    "Si a un colega sin contexto le faltaría información, a Claude también",
+    "Los prompts deben ser muy cortos",
+    "Hay que repetir la instrucción tres veces"
+   ],
+   "ok": 1,
+   "exp": "Claude no conoce tu contexto: dáselo como a alguien brillante pero nuevo."
+  }
+ ],
+ "tarjetas": [
+  {
+   "f": "System prompt",
+   "a": "Instrucciones generales que definen el rol y el comportamiento de Claude."
+  },
+  {
+   "f": "Role prompting",
+   "a": "Asignar un papel experto a Claude para mejorar tono y precisión."
+  },
+  {
+   "f": "Etiquetas XML",
+   "a": "Delimitadores como <documento></documento> para separar datos e instrucciones."
+  },
+  {
+   "f": "Claro y directo",
+   "a": "Dar contexto, tarea concreta y formato esperado, sin suponer que Claude ya sabe."
+  }
+ ],
+ "ejercicio": {
+  "enunciado": "Reescribe un prompt vago ('resume esto') para un caso real: agrega rol, contexto, tarea concreta, datos entre etiquetas XML y formato de salida. Compara ambas respuestas.",
+  "pistas": [
+   "Usa el código de ejemplo y cambia la póliza por un texto tuyo.",
+   "Indica la extensión: '3 viñetas de máximo 15 palabras'.",
+   "Di quién leerá la respuesta: cambia mucho el resultado."
+  ]
+ },
+ "id": "w1d4",
+ "actualizado": "2026-12-22",
+ "video": "media/w1d4.mp4"
+}

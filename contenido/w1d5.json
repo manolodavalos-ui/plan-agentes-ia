@@ -1,0 +1,90 @@
+{
+ "titulo": "Formato, razonamiento, ejemplos y menos alucinaciones",
+ "leccion": [
+  "Capítulo 5, formato de salida: pide el formato exacto (JSON, tabla, viñetas) y descríbelo con un ejemplo. En los modelos actuales, para datos estructurados confiables usa las salidas estructuradas de la API.",
+  "Capítulo 6, pensar paso a paso: pedirle a Claude que razone antes de responder mejora las tareas complejas. Puedes pedirle que piense dentro de <razonamiento> y responda dentro de <respuesta>.",
+  "Capítulo 7, ejemplos (few-shot): uno a tres ejemplos de entrada y salida enseñan el estilo mejor que cualquier explicación.",
+  "Capítulo 8, evitar alucinaciones: dale permiso de decir 'no sé' y pídele que cite la parte del documento en la que se basa. Capítulo 9: combinar todo en prompts complejos para casos reales."
+ ],
+ "diagrama": {
+  "titulo": "Prompt complejo, paso a paso",
+  "tipo": "flujo",
+  "nodos": [
+   "Rol y contexto",
+   "Datos en XML",
+   "Ejemplos de entrada y salida",
+   "Pide razonar primero",
+   "Formato exacto de salida",
+   "Permiso para decir 'no sé'"
+  ]
+ },
+ "codigo": {
+  "titulo": "Ejemplos + razonamiento + permiso para no saber",
+  "lenguaje": "python",
+  "texto": "import anthropic\nclient = anthropic.Anthropic()\n\nprompt = \"\"\"Clasifica el mensaje del cliente como VENTA, QUEJA o DUDA.\n\n<ejemplos>\nMensaje: \"¿Tienen arroz de 5 kg?\" -> DUDA\nMensaje: \"Llegó mi pedido incompleto\" -> QUEJA\n</ejemplos>\n\n<mensaje>Quiero 20 cajas de aceite para el lunes</mensaje>\n\nPiensa en <razonamiento> y da solo la etiqueta en <respuesta>.\nSi no es claro, responde NO_SE.\"\"\"\n\nmsg = client.messages.create(model=\"claude-sonnet-5-6\", max_tokens=300,\n    messages=[{\"role\": \"user\", \"content\": prompt}])\nprint(msg.content[0].text)"
+ },
+ "quiz": [
+  {
+   "p": "¿Qué técnica reduce más las alucinaciones?",
+   "op": [
+    "Subir max_tokens",
+    "Permitir decir 'no sé' y citar el documento",
+    "Escribir en mayúsculas",
+    "Usar más emojis"
+   ],
+   "ok": 1,
+   "exp": "Darle salida honesta ('no sé') y anclarlo a citas del texto."
+  },
+  {
+   "p": "Few-shot significa…",
+   "op": [
+    "Hacer pocas preguntas",
+    "Incluir ejemplos de entrada y salida",
+    "Usar un modelo pequeño",
+    "Limitar los tokens"
+   ],
+   "ok": 1,
+   "exp": "Mostrar ejemplos para que Claude imite el patrón."
+  },
+  {
+   "p": "Para obtener JSON confiable en modelos actuales conviene…",
+   "op": [
+    "Pedirlo amablemente",
+    "Usar las salidas estructuradas de la API",
+    "Escribir 'JSON' tres veces",
+    "Bajar la temperatura a 0"
+   ],
+   "ok": 1,
+   "exp": "Las salidas estructuradas garantizan que la respuesta siga tu esquema."
+  }
+ ],
+ "tarjetas": [
+  {
+   "f": "Precognition",
+   "a": "Pedir a Claude que piense paso a paso antes de responder."
+  },
+  {
+   "f": "Few-shot",
+   "a": "Dar ejemplos de entrada y salida para guiar el patrón."
+  },
+  {
+   "f": "Alucinación",
+   "a": "Respuesta que suena segura pero es falsa o no se basa en los datos."
+  },
+  {
+   "f": "Salidas estructuradas",
+   "a": "Función de la API para que la respuesta cumpla un esquema JSON."
+  }
+ ],
+ "ejercicio": {
+  "enunciado": "Usa el código de ejemplo con 5 mensajes reales de clientes. Mide cuántos clasifica bien con ejemplos y sin ejemplos.",
+  "pistas": [
+   "Haz una lista de mensajes y recórrela con un for.",
+   "Guarda los resultados para compararlos.",
+   "Si falla en un tipo de mensaje, agrega un ejemplo de ese tipo."
+  ]
+ },
+ "id": "w1d5",
+ "actualizado": "2026-12-22",
+ "video": "media/w1d5.mp4"
+}

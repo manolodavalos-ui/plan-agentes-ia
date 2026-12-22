@@ -1,0 +1,94 @@
+{
+ "titulo": "Prepara tu entorno de trabajo",
+ "leccion": [
+  "Hoy dejas lista la base para todo el curso: Python, VS Code, una API key de Claude con límite de gasto y tu cuenta en Anthropic Academy.",
+  "La API key es una contraseña que identifica tus programas ante Claude. Se crea en la Console de Claude (platform.claude.com) y solo se muestra una vez, así que guárdala en un lugar seguro y nunca la pegues en tu código ni la subas a GitHub.",
+  "El límite de gasto evita sorpresas: la API cobra por tokens (fragmentos de texto) de entrada y de salida. Por ejemplo, Claude Sonnet 5.6 cuesta USD 2 por millón de tokens de entrada y USD 10 por millón de salida; un ejercicio típico del curso cuesta fracciones de centavo.",
+  "La forma segura de usar la key es guardarla como variable de entorno (ANTHROPIC_API_KEY). El SDK de Python la lee de ahí automáticamente."
+ ],
+ "diagrama": {
+  "titulo": "De tu código a Claude",
+  "tipo": "flujo",
+  "nodos": [
+   "Tu script en VS Code",
+   "SDK anthropic (Python)",
+   "Lee ANTHROPIC_API_KEY",
+   "API de Claude",
+   "Respuesta en tu terminal"
+  ]
+ },
+ "codigo": {
+  "titulo": "Verifica tu instalación (guárdalo como prueba.py)",
+  "lenguaje": "python",
+  "texto": "import os, sys\nimport anthropic\n\nprint(\"Python:\", sys.version.split()[0])\nprint(\"SDK anthropic:\", anthropic.__version__)\nprint(\"API key configurada:\", \"sí\" if os.environ.get(\"ANTHROPIC_API_KEY\") else \"no\")\n\nclient = anthropic.Anthropic()  # lee la key de la variable de entorno\nmsg = client.messages.create(\n    model=\"claude-sonnet-5-6\",\n    max_tokens=100,\n    messages=[{\"role\": \"user\", \"content\": \"Saluda en una línea a un nuevo estudiante de agentes de IA.\"}],\n)\nprint(msg.content[0].text)"
+ },
+ "pasos": [
+  "En PowerShell: setx ANTHROPIC_API_KEY \"tu-key\" y abre una terminal nueva",
+  "Activa tu entorno: .venv\\Scripts\\activate",
+  "Ejecuta: python prueba.py"
+ ],
+ "quiz": [
+  {
+   "p": "¿Dónde debe vivir tu API key?",
+   "op": [
+    "Escrita dentro del código",
+    "En una variable de entorno",
+    "En un comentario del archivo",
+    "En el README del repositorio"
+   ],
+   "ok": 1,
+   "exp": "En una variable de entorno: así no queda en tu código ni se sube por error a GitHub."
+  },
+  {
+   "p": "¿Para qué sirve el límite de gasto en la Console?",
+   "op": [
+    "Para que Claude responda más rápido",
+    "Para evitar cobros inesperados",
+    "Para tener más modelos",
+    "Para obtener tokens gratis"
+   ],
+   "ok": 1,
+   "exp": "Pone un tope mensual: si un script se cicla, no te llevas una sorpresa en la factura."
+  },
+  {
+   "p": "¿Qué cobra la API de Claude?",
+   "op": [
+    "Una cuota fija por mes",
+    "Tokens de entrada y de salida",
+    "Cada archivo de Python",
+    "El tiempo de conexión"
+   ],
+   "ok": 1,
+   "exp": "Se paga por tokens: los que envías (entrada) y los que Claude genera (salida); la salida cuesta más."
+  }
+ ],
+ "tarjetas": [
+  {
+   "f": "API key",
+   "a": "Credencial secreta que identifica a tus programas ante la API de Claude."
+  },
+  {
+   "f": "Token",
+   "a": "Fragmento de texto (unas 3/4 partes de una palabra en promedio) con el que se mide y cobra el uso."
+  },
+  {
+   "f": "Variable de entorno",
+   "a": "Valor guardado en el sistema, fuera del código; el SDK lee ANTHROPIC_API_KEY de ahí."
+  },
+  {
+   "f": "Entorno virtual (.venv)",
+   "a": "Carpeta aislada con las librerías de tu proyecto, para no mezclar versiones."
+  }
+ ],
+ "ejercicio": {
+  "enunciado": "Ejecuta prueba.py y logra que imprima la versión de Python, la del SDK, 'API key configurada: sí' y un saludo de Claude.",
+  "pistas": [
+   "Si dice 'no' en la API key, cierra y vuelve a abrir la terminal después de setx.",
+   "Si aparece 'ModuleNotFoundError: anthropic', activa .venv e instala con pip install anthropic.",
+   "Si aparece un error 401, la key está mal copiada: crea una nueva en la Console."
+  ]
+ },
+ "id": "w1d1",
+ "actualizado": "2026-12-22",
+ "video": "media/w1d1.mp4"
+}

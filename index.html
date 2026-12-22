@@ -84,6 +84,21 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 textarea{width:100%;min-height:84px;margin-top:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:16px;resize:vertical}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;color:var(--mut);font-size:14px}
 .foot button{background:var(--ink);color:var(--bg)}
+#lesson{position:fixed;inset:0;z-index:18;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}#lesson[hidden]{display:none}
+.lh{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;background:var(--band);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;font-weight:600}.lh button{background:none;color:#fff;padding:0 8px}
+.lbody{max-width:760px;margin:0 auto;padding:16px 16px calc(env(safe-area-inset-bottom) + 32px)}.lt{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:8px 0 4px}
+.ls{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}.ls h3{font-size:19px;margin:0 0 10px}.ls p{margin:0 0 10px}
+.ls video{width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+.dg{list-style:none;margin:0;padding:0;display:grid;gap:10px}.dg li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:center;border:1.5px solid var(--ac);border-radius:12px;padding:10px 12px;position:relative}
+.dg li b{width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:14px}.dgf li:not(:last-child)::after{content:'↓';position:absolute;left:24px;bottom:-19px;color:var(--mut);font-weight:700}.dgl li{border-color:var(--line)}
+.dgc{color:var(--ac);font-weight:600;margin-top:12px!important}.ps{padding-left:20px}.ps li{margin:6px 0}.ps code{overflow-wrap:anywhere}
+.cb{position:relative}.cb pre{margin:0;background:#0b1f4b;color:#e6ebf7;border-radius:10px;padding:44px 14px 14px;overflow-x:auto;font-size:13.5px;line-height:1.5}.cp{position:absolute;top:6px;right:6px;min-height:34px;padding:0 12px;background:var(--ac);color:#fff;font-size:13px}
+.qz{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.qp{font-weight:600}.qo{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);margin:6px 0;font-weight:500;padding:10px 14px;min-height:48px}
+.qo.ok{border-color:#1a8f4d;background:light-dark(#e6f6ec,#0f3020)}.qo.bad{border-color:var(--ac);background:var(--acs)}.qe{font-size:15px;margin-top:6px!important}.qr{margin-top:12px}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.fc{min-height:110px;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);padding:12px;display:grid;place-items:center;text-align:center;font-weight:600}
+.fc .fb{display:none;font-weight:400;font-size:14px}.fc.on{border-color:var(--ac)}.fc.on .ff{display:none}.fc.on .fb{display:block}
+.pis{padding-left:20px}.pis li{margin:6px 0}.res2{font-weight:700}.sm{font-size:13px}#lsDone{width:100%;margin-top:8px}
+.lb{background:var(--ac);color:#fff;min-height:36px;padding:0 14px;font-size:14px}
 .view[hidden]{display:none}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px #0b1f4b14}
@@ -144,7 +159,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     <p class="when" id="tWhen"></p>
     <h2 id="tText"></h2>
     <a class="res" id="tRes" target="_blank" rel="noopener"></a>
-    <div class="row"><button class="pri" id="tDone">Marcar como hecho</button><button class="ghost" id="tGo" style="color:var(--ink)">Iniciar sesión de 2 h</button></div>
+    <div class="row"><button class="pri" id="tDone">Marcar como hecho</button><button class="ghost" id="tLearn" style="color:var(--ink)">Abrir lección</button><button class="ghost" id="tGo" style="color:var(--ink)">Iniciar sesión de 2 h</button></div>
   </div>
 </div></header>
 
@@ -210,6 +225,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   </section>
 </div></section>
 </div>
+<div id="lesson" hidden><header class="lh"><button id="lsBack" aria-label="Regresar">‹ Regresar</button><span id="lsTitle"></span></header><div class="lbody"><div id="lsBody"></div><button class="pri" id="lsDone">Marcar sesión como hecha</button></div></div>
 <div id="gate" hidden><div class="gcard"><h2>Plan de agentes IA con Claude</h2><p>Entra para guardar tu avance y retomarlo en cualquier dispositivo. Cada persona tiene su propio progreso y sus notas.</p>
 <button class="pri gbtn" id="gLogin">Entrar con Google</button>
 <p class="or">o con tu correo</p>
@@ -246,7 +262,7 @@ function hero(){
   if(!p){$('tWhen').textContent='Plan completo';$('tText').textContent='Terminaste todas las sesiones. Es momento de tu siguiente proyecto.';r.hidden=true;$('tDone').hidden=true;return}
   const [w,i]=p,it=W[w].d[i];$('tDone').hidden=false;
   $('tWhen').textContent=W[w].t+' · '+W[w].d[i][3]+' · '+W[w].p;
-  $('tText').textContent=it[0];
+  $('tText').textContent=it[0];$('tLearn').hidden=!it[5];
   if(it[1]){r.hidden=false;r.href=R[it[1]][1];r.textContent='Abrir '+R[it[1]][0]+' ↗'}else r.hidden=true;
 }
 function chips(){
@@ -259,11 +275,11 @@ function week(){
   $('days').innerHTML=w.d.map((it,i)=>{const k=key(sel,i),d=S.done[k],has=S.notes[k];
     return '<li class="day'+(d?' done':'')+'" data-k="'+k+'"><button class="chk" aria-pressed="'+!!d+'" aria-label="Marcar '+it[3]+' como hecho">'+ico+'</button><div><span class="dn">'+it[3]+(it[4]?' · proyecto':'')+'</span><p class="txt">'+esc(it[0])+'</p><div class="meta">'+
     (it[1]?'<a href="'+R[it[1]][1]+'" target="_blank" rel="noopener">'+esc(R[it[1]][0])+' ↗</a>':'')+
-    '<button class="nb">'+(open[k]?'Ocultar nota':has?'Ver nota':'Agregar nota')+'</button>'+(d?'<span>Hecho el '+esc(fmt(d))+'</span>':'')+'</div>'+
+    (it[5]?'<button class="lb" data-l="'+esc(k)+'">Aprende ▸</button>':'')+'<button class="nb">'+(open[k]?'Ocultar nota':has?'Ver nota':'Agregar nota')+'</button>'+(d?'<span>Hecho el '+esc(fmt(d))+'</span>':'')+'</div>'+
     (open[k]?'<textarea placeholder="Qué aprendiste, dudas, qué sigue…" aria-label="Nota de '+it[3]+'"></textarea>':'')+'</div></li>'}).join('');
   $('days').querySelectorAll('textarea').forEach(t=>{t.value=S.notes[t.closest('li').dataset.k]||''});
 }
-function render(){hero();chips();week();avance();temas()}
+function render(){hero();chips();week();avance();temas();if(typeof renderLessonDone==='function')renderLessonDone()}
 
 let ref=null,FB=null,saving=false,dirty=false,st=0,LK='planAgentes',me=null,pendingName='';
 const sync=t=>{$('sync').textContent=t};
@@ -283,6 +299,7 @@ $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){
 $('prev').onclick=()=>{if(sel>0){sel--;chips();week()}};
 $('next').onclick=()=>{if(sel<W.length-1){sel++;chips();week()}};
 $('days').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const k=li.dataset.k;
+  if(e.target.closest('.lb')){openLesson(k);return}
   if(e.target.closest('.chk'))toggle(k);
   else if(e.target.closest('.nb')){open[k]=!open[k];week();if(open[k])li.parentNode.querySelector('li[data-k="'+k+'"] textarea')?.focus()}});
 $('days').addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const k=e.target.closest('li').dataset.k,v=e.target.value;if(v.trim())S.notes[k]=v;else delete S.notes[k];changed()});
@@ -300,7 +317,7 @@ $('play').onclick=play;
 $('skip').onclick=()=>{if(T.i<B.length-1){T.i++;T.left=B[T.i][1]*60;T.end=Date.now()+T.left*1000;drawT()}};
 $('reset').onclick=()=>{clearInterval(T.iv);T={i:0,left:600,run:false,end:0,iv:0};drawT()};
 $('tGo').onclick=()=>{$('timer').scrollIntoView({behavior:'smooth'});if(!T.run)play()};
-const APP_VERSION='1.6.3';
+const APP_VERSION='1.7.0';
 const wDone=w=>W[w].d.filter((_,i)=>S.done[key(w,i)]).length;
 function avance(){
   const n=doneN(S.done),pc=n/TOTAL,np=nextP();
@@ -321,7 +338,7 @@ function show(v){if(!VIEWS.includes(v))v='plan';for(const x of VIEWS)$('v'+x[0].
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));window.scrollTo(0,0)}
 function goWeek(w){sel=w;chips();week();if(location.hash!=='#plan')location.hash='plan';else show('plan')}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(location.hash==='#'+b.dataset.v)show(b.dataset.v);else location.hash=b.dataset.v}});
-window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+window.addEventListener('hashchange',()=>{if(location.hash!=='#leccion')show(location.hash.slice(1))});
 $('heat').addEventListener('click',e=>{const b=e.target.closest('.hrow');if(b)goWeek(+b.dataset.w)});
 $('temasList').addEventListener('click',e=>{const b=e.target.closest('.go');if(b)goWeek(+b.dataset.w)});
 $('verNum').textContent=APP_VERSION;
@@ -344,7 +361,7 @@ checkUpd(false);
 $('accName').textContent='Sin cuenta';$('accMail').textContent='Las cuentas se activan cuando se configure Firebase.';
 function loadCurso(c){CURSO=c;R={};for(const[k,v]of Object.entries(c.recursos||{}))if(v&&/^https:\/\//.test(v.url))R[k]=[String(v.nombre),v.url];
   const F={};OBJ={};for(const f of c.fases||[]){F[f.id]=f;OBJ[f.nombre]=f.objetivo||''}
-  W=(c.semanas||[]).map(w=>({p:(F[w.fase]||{}).nombre||'',g:w.meta||'',t:w.titulo||'',d:(w.sesiones||[]).map(x=>[String(x.tema),R[x.recurso]?x.recurso:'',String(x.id),String(x.dia||''),!!x.proyecto])})).filter(w=>w.d.length);
+  W=(c.semanas||[]).map(w=>({p:(F[w.fase]||{}).nombre||'',g:w.meta||'',t:w.titulo||'',d:(w.sesiones||[]).map(x=>[String(x.tema),R[x.recurso]?x.recurso:'',String(x.id),String(x.dia||''),!!x.proyecto,(typeof x.material==='string'&&/^contenido\/[\w-]+\.json$/.test(x.material))?x.material:''])})).filter(w=>w.d.length);
   IDS=new Set(W.flatMap(w=>w.d.map(x=>x[2])));TOTAL=IDS.size;
   PH=[...new Set(W.map(w=>w.p))].map(p=>({p,o:OBJ[p]||'',w:W.map((x,i)=>x.p===p?i:-1).filter(i=>i>=0)}));}
 function novedades(){
@@ -357,6 +374,52 @@ function novedades(){
   else{try{localStorage.setItem('cursoVisto',v)}catch(e){}}
   $('novOk').onclick=()=>{$('novBan').hidden=true;try{localStorage.setItem('cursoVisto',v)}catch(e){}};
 }
+const MAT={};let curL=null;
+async function getMat(p){if(MAT[p])return MAT[p];const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw 0;return MAT[p]=await r.json()}
+function findSes(id){for(let w=0;w<W.length;w++)for(let i=0;i<W[w].d.length;i++)if(W[w].d[i][2]===id)return[w,i];return null}
+function diagHTML(dg){if(!dg||!Array.isArray(dg.nodos))return'';const n=dg.nodos.map(String);
+  const items=n.map((t,i)=>'<li><b>'+(i+1)+'</b><span>'+esc(t)+'</span></li>').join('');
+  return '<section class="ls"><h3>'+esc(dg.titulo||'Diagrama')+'</h3><ol class="dg '+(dg.tipo==='lista'?'dgl':'dgf')+'">'+items+'</ol>'+(dg.tipo==='ciclo'?'<p class="dgc">↺ Y se repite: del paso '+n.length+' regresas al paso 1 hasta lograr el resultado.</p>':'')+'</section>'}
+function quizHTML(q){if(!Array.isArray(q)||!q.length)return'';
+  return '<section class="ls"><h3>Quiz</h3><p class="mut" id="qScore">Responde las '+q.length+' preguntas.</p>'+q.map((x,i)=>'<div class="qz" data-q="'+i+'"><p class="qp">'+(i+1)+'. '+esc(x.p)+'</p>'+(x.op||[]).map((o,j)=>'<button class="qo" data-o="'+j+'">'+esc(o)+'</button>').join('')+'<p class="qe" hidden></p></div>').join('')+'<button class="ghost qr" style="color:var(--ink)">Reintentar</button></section>'}
+function openLesson(id){const p=findSes(id);if(!p)return;const [w,i]=p,it=W[w].d[i];if(!it[5])return;curL={id,w,i};
+  $('lsTitle').textContent=W[w].t+' · '+it[3];$('lsBody').innerHTML='<p class="mut">Cargando la lección…</p>';$('lesson').hidden=false;document.body.style.overflow='hidden';
+  if(location.hash!=='#leccion')location.hash='leccion';
+  renderLessonDone();
+  getMat(it[5]).then(m=>{if(!curL||curL.id!==id)return;
+    const v=typeof m.video==='string'&&/^media\/[\w-]+\.mp4$/.test(m.video)?m.video:'';
+    let h='<h2 class="lt">'+esc(m.titulo||it[0])+'</h2><p class="mut">'+esc(it[0])+'</p>';
+    if(v)h+='<section class="ls"><h3>Video</h3><video controls playsinline preload="metadata" src="'+v+'"></video></section>';
+    if(Array.isArray(m.leccion))h+='<section class="ls"><h3>Lección</h3>'+m.leccion.map(t=>'<p>'+esc(t)+'</p>').join('')+'</section>';
+    h+=diagHTML(m.diagrama);
+    if(Array.isArray(m.pasos))h+='<section class="ls"><h3>Pasos</h3><ol class="ps">'+m.pasos.map(t=>'<li><code>'+esc(t)+'</code></li>').join('')+'</ol></section>';
+    if(m.codigo&&m.codigo.texto)h+='<section class="ls"><h3>'+esc(m.codigo.titulo||'Código')+'</h3><div class="cb"><button class="cp">Copiar</button><pre><code></code></pre></div></section>';
+    h+=quizHTML(m.quiz);
+    if(Array.isArray(m.tarjetas)&&m.tarjetas.length)h+='<section class="ls"><h3>Tarjetas de repaso</h3><p class="mut">Toca una tarjeta para ver la respuesta.</p><div class="fcs">'+m.tarjetas.map(t=>'<button class="fc"><span class="ff">'+esc(t.f)+'</span><span class="fb">'+esc(t.a)+'</span></button>').join('')+'</div></section>';
+    if(m.ejercicio)h+='<section class="ls"><h3>Ejercicio práctico</h3><p>'+esc(m.ejercicio.enunciado||'')+'</p><ol class="pis">'+(m.ejercicio.pistas||[]).map(t=>'<li hidden>'+esc(t)+'</li>').join('')+'</ol>'+((m.ejercicio.pistas||[]).length?'<button class="ghost pb" style="color:var(--ink)">Ver una pista</button>':'')+'</section>';
+    if(it[1])h+='<section class="ls"><h3>Recurso oficial</h3><a class="res2" href="'+R[it[1]][1]+'" target="_blank" rel="noopener">'+esc(R[it[1]][0])+' ↗</a></section>';
+    if(m.actualizado)h+='<p class="mut sm">Material actualizado el '+esc(fmt(String(m.actualizado)))+'</p>';
+    $('lsBody').innerHTML=h;
+    const code=$('lsBody').querySelector('pre code');if(code)code.textContent=m.codigo.texto;
+    $('lsBody').dataset.quiz=JSON.stringify((m.quiz||[]).map(x=>({ok:x.ok,exp:x.exp})));
+  }).catch(()=>{$('lsBody').innerHTML='<p class="mut">No se pudo cargar la lección. Revisa tu conexión.</p>'})}
+function renderLessonDone(){if(!curL)return;const k=W[curL.w].d[curL.i][2],d=S.done[k];$('lsDone').textContent=d?'Hecha el '+fmt(d)+' · desmarcar':'Marcar sesión como hecha';$('lsDone').classList.toggle('ghost',!!d)}
+function closeLesson(){curL=null;$('lesson').hidden=true;document.body.style.overflow='';const v=$('lsBody').querySelector('video');if(v)v.pause()}
+$('lsBack').onclick=()=>{if(location.hash==='#leccion')history.back();else closeLesson()};
+$('lsDone').onclick=()=>{if(!curL)return;toggle(W[curL.w].d[curL.i][2]);renderLessonDone()};
+$('lsBody').addEventListener('click',e=>{const t=e.target;
+  const o=t.closest('.qo');if(o){const qz=o.closest('.qz');if(qz.dataset.a)return;const Q=JSON.parse($('lsBody').dataset.quiz||'[]')[+qz.dataset.q]||{};const j=+o.dataset.o;qz.dataset.a=String(j);
+    qz.querySelectorAll('.qo').forEach(b=>{const n=+b.dataset.o;if(n===Q.ok)b.classList.add('ok');else if(n===j)b.classList.add('bad');b.disabled=true});
+    const e2=qz.querySelector('.qe');e2.hidden=false;e2.textContent=(j===Q.ok?'Correcto. ':'No exactamente. ')+(Q.exp||'');
+    const all=[...$('lsBody').querySelectorAll('.qz')],done=all.filter(x=>x.dataset.a),good=done.filter(x=>{const q=JSON.parse($('lsBody').dataset.quiz)[+x.dataset.q];return +x.dataset.a===q.ok}).length;
+    $('qScore').textContent=done.length<all.length?good+' de '+done.length+' correctas hasta ahora':'Resultado: '+good+' de '+all.length+(good===all.length?'. ¡Excelente!':'. Repasa la lección y vuelve a intentarlo.');return}
+  if(t.closest('.qr')){$('lsBody').querySelectorAll('.qz').forEach(qz=>{delete qz.dataset.a;qz.querySelectorAll('.qo').forEach(b=>{b.disabled=false;b.classList.remove('ok','bad')});qz.querySelector('.qe').hidden=true});$('qScore').textContent='Responde las preguntas.';return}
+  const fc=t.closest('.fc');if(fc){fc.classList.toggle('on');return}
+  if(t.closest('.pb')){const h=$('lsBody').querySelector('.pis li[hidden]');if(h)h.hidden=false;if(!$('lsBody').querySelector('.pis li[hidden]'))t.closest('.pb').hidden=true;return}
+  if(t.closest('.cp')){const c=$('lsBody').querySelector('pre code');navigator.clipboard.writeText(c.textContent).then(()=>{t.textContent='Copiado'},()=>{t.textContent='Selecciona y copia'});return}});
+window.addEventListener('hashchange',()=>{if(location.hash!=='#leccion'&&curL)closeLesson()});
+$('tLearn').onclick=()=>{const p=nextP();if(p)openLesson(W[p[0]].d[p[1]][2])};
+
 const boot=(async()=>{let c=null;
   try{const r=await fetch('curso.json',{cache:'no-cache'});if(r.ok)c=await r.json()}catch(e){}
   if(!c||!Array.isArray(c.semanas)){$('tText').textContent='No se pudo cargar el curso. Revisa tu conexión y vuelve a abrir la app.';return false}

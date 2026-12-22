@@ -1,0 +1,83 @@
+{
+ "titulo": "Las 4D a fondo y tu certificado",
+ "leccion": [
+  "Delegación: decidir qué trabajo hace la IA y qué haces tú, a partir de entender el problema, lo que la IA puede hacer bien y lo que no.",
+  "Descripción: comunicar con claridad el resultado que quieres (producto), cómo quieres que se trabaje (proceso) y cómo quieres que se comporte la IA (desempeño).",
+  "Discernimiento: evaluar con ojo crítico lo que produce la IA, cómo razonó y cómo se comportó. Descripción y Discernimiento forman un ciclo: describes, evalúas, ajustas.",
+  "Diligencia: hacerte responsable de lo que haces con la IA: ser transparente sobre su uso y verificar antes de compartir o desplegar. Al terminar el curso obtienes tu certificado."
+ ],
+ "diagrama": {
+  "titulo": "El ciclo Descripción ↔ Discernimiento",
+  "tipo": "ciclo",
+  "nodos": [
+   "Describe lo que quieres",
+   "Claude responde",
+   "Evalúa con discernimiento",
+   "Ajusta tu descripción"
+  ]
+ },
+ "quiz": [
+  {
+   "p": "Revisas si la respuesta de Claude tiene errores de datos antes de enviarla a un cliente. ¿Qué competencia usas?",
+   "op": [
+    "Delegación",
+    "Descripción",
+    "Discernimiento",
+    "Automatización"
+   ],
+   "ok": 2,
+   "exp": "Discernimiento: evaluar críticamente lo que produjo la IA."
+  },
+  {
+   "p": "Avisarle a tu cliente que un reporte se hizo con ayuda de IA es parte de…",
+   "op": [
+    "Diligencia",
+    "Delegación",
+    "Descripción",
+    "Aumento"
+   ],
+   "ok": 0,
+   "exp": "Diligencia: transparencia y responsabilidad sobre el uso de la IA."
+  },
+  {
+   "p": "¿Qué dos competencias forman un ciclo iterativo?",
+   "op": [
+    "Delegación y Diligencia",
+    "Descripción y Discernimiento",
+    "Automatización y Agencia",
+    "Discernimiento y Delegación"
+   ],
+   "ok": 1,
+   "exp": "Describes, evalúas lo que sale y ajustas la descripción: ese es el ciclo."
+  }
+ ],
+ "tarjetas": [
+  {
+   "f": "Delegación",
+   "a": "Decidir qué hace la IA y qué haces tú."
+  },
+  {
+   "f": "Descripción",
+   "a": "Comunicar producto, proceso y desempeño que esperas."
+  },
+  {
+   "f": "Discernimiento",
+   "a": "Evaluar críticamente resultados, razonamiento y comportamiento de la IA."
+  },
+  {
+   "f": "Diligencia",
+   "a": "Responsabilidad: transparencia y verificación antes de usar lo que produce la IA."
+  }
+ ],
+ "ejercicio": {
+  "enunciado": "Toma una tarea de tu negocio y aplícale las 4D: ¿qué delegas?, ¿cómo lo describes?, ¿cómo evaluarás el resultado? y ¿qué verificas antes de usarlo?",
+  "pistas": [
+   "Empieza por algo pequeño, como redactar un aviso a clientes.",
+   "En Descripción incluye el tono y el formato que esperas.",
+   "En Diligencia piensa qué pasaría si el resultado tuviera un error."
+  ]
+ },
+ "id": "w1d3",
+ "actualizado": "2026-12-22",
+ "video": "media/w1d3.mp4"
+}
