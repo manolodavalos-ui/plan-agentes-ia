@@ -1,5 +1,5 @@
 {
- "version": "2026.12.2",
+ "version": "2026.12.3",
  "actualizado": "2026-12-22",
  "recursos": {
   "docs": {
@@ -152,7 +152,8 @@
      "dia": "Lun",
      "tema": "Introducción, modelos y acceso a la API; tu primera llamada",
      "recurso": "api",
-     "proyecto": false
+     "proyecto": false,
+     "material": "contenido/w2d1.json"
     },
     {
      "id": "w2d2",
@@ -643,6 +644,11 @@
   }
  ],
  "novedades": [
+  {
+   "fecha": "2026-12-22",
+   "version": "2026.12.3",
+   "texto": "Nuevos videos: resumen visual del lunes de la semana 1 y los modelos de Claude (Fable 5.2, Opus 5.6, Sonnet 5.6 y Haiku 5.5) en la semana 2."
+  },
   {
    "fecha": "2026-12-22",
    "version": "2026.12.2",

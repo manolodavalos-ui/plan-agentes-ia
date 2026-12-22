@@ -90,5 +90,12 @@
  },
  "id": "w1d1",
  "actualizado": "2026-12-22",
- "video": "media/w1d1.mp4"
+ "video": "media/w1d1.mp4",
+ "extras": [
+  {
+   "src": "media/w1d1-intro.mp4",
+   "titulo": "Resumen visual del lunes",
+   "vertical": true
+  }
+ ]
 }

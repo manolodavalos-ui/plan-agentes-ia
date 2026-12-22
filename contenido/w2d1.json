@@ -1,0 +1,69 @@
+{
+ "id": "w2d1",
+ "actualizado": "2026-12-22",
+ "titulo": "Los modelos de Claude y cuál elegir",
+ "leccion": [
+  "Claude se ofrece en varios modelos con distinto equilibrio entre capacidad, velocidad y costo. Elegir bien el modelo de cada tarea es una de las decisiones que más impactan en el costo y la calidad de un agente.",
+  "Según la documentación de Claude Platform (diciembre de 2026): Fable 5.2 es el más capaz (USD 8 por millón de tokens de entrada y USD 40 de salida); Opus 5.6 es para proyectos complejos (USD 4 / USD 20); Sonnet 5.6 para tareas cotidianas (USD 2 / USD 10), y Haiku 5.5 es el más rápido y económico.",
+  "Regla práctica: empieza con Sonnet 5.6; sube a Opus 5.6 o Fable 5.2 cuando la tarea exija razonamiento largo, y baja a Haiku 5.5 para tareas simples y de alto volumen, como clasificar mensajes. En un sistema multiagente, cada agente puede usar un modelo distinto."
+ ],
+ "diagrama": {
+  "titulo": "¿Qué modelo uso?",
+  "tipo": "lista",
+  "nodos": [
+   "Fable 5.2: razonamiento exigente y trabajo agéntico",
+   "Opus 5.6: proyectos complejos",
+   "Sonnet 5.6: tareas cotidianas (punto de partida)",
+   "Haiku 5.5: tareas rápidas y de alto volumen"
+  ]
+ },
+ "quiz": [
+  {
+   "p": "Necesitas clasificar 10,000 mensajes cortos al día al menor costo. ¿Qué modelo eliges primero?",
+   "op": [
+    "Fable 5.2",
+    "Opus 5.6",
+    "Sonnet 5.6",
+    "Haiku 5.5"
+   ],
+   "ok": 3,
+   "exp": "Haiku 5.5 es el más rápido y económico, ideal para tareas simples de alto volumen."
+  },
+  {
+   "p": "¿Con qué modelo conviene empezar cuando no sabes cuál usar?",
+   "op": [
+    "Haiku 5.5",
+    "Sonnet 5.6",
+    "Fable 5.2",
+    "Siempre el más caro"
+   ],
+   "ok": 1,
+   "exp": "Sonnet 5.6 equilibra capacidad y costo; ajustas hacia arriba o abajo según los resultados."
+  }
+ ],
+ "tarjetas": [
+  {
+   "f": "Fable 5.2",
+   "a": "El modelo más capaz: razonamiento exigente y trabajo agéntico."
+  },
+  {
+   "f": "Opus 5.6",
+   "a": "Para proyectos complejos."
+  },
+  {
+   "f": "Sonnet 5.6",
+   "a": "Para tareas cotidianas; buen punto de partida."
+  },
+  {
+   "f": "Haiku 5.5",
+   "a": "El más rápido y económico."
+  }
+ ],
+ "extras": [
+  {
+   "src": "media/w2d1-modelos.mp4",
+   "titulo": "Los modelos de Claude en 10 segundos",
+   "vertical": true
+  }
+ ]
+}
