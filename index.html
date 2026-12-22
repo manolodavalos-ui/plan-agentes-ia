@@ -300,7 +300,7 @@ $('play').onclick=play;
 $('skip').onclick=()=>{if(T.i<B.length-1){T.i++;T.left=B[T.i][1]*60;T.end=Date.now()+T.left*1000;drawT()}};
 $('reset').onclick=()=>{clearInterval(T.iv);T={i:0,left:600,run:false,end:0,iv:0};drawT()};
 $('tGo').onclick=()=>{$('timer').scrollIntoView({behavior:'smooth'});if(!T.run)play()};
-const APP_VERSION='1.6.2';
+const APP_VERSION='1.6.3';
 const wDone=w=>W[w].d.filter((_,i)=>S.done[key(w,i)]).length;
 function avance(){
   const n=doneN(S.done),pc=n/TOTAL,np=nextP();
@@ -369,11 +369,11 @@ const nextOf=d=>{for(let w=0;w<W.length;w++)for(let i=0;i<W[w].d.length;i++)if(!
   if(!(await boot))return;
   const cfg=window.FIREBASE_CONFIG;
   if(!cfg||!cfg.apiKey){sync('Tu avance se guarda en este dispositivo');return}
-  $('gate').hidden=false;
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   try{
     const V='https://www.gstatic.com/firebasejs/10.12.2/';
     const [app,au,fs]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
-    const fa=app.initializeApp(cfg),auth=au.getAuth(fa),db=fs.initializeFirestore(fa,{localCache:fs.persistentLocalCache()});
+    const fa=app.initializeApp(cfg),auth=au.initializeAuth(fa,{persistence:[au.indexedDBLocalPersistence,au.browserLocalPersistence],popupRedirectResolver:au.browserPopupRedirectResolver}),db=fs.initializeFirestore(fa,{localCache:fs.persistentLocalCache()});
     FB={setDoc:fs.setDoc};let unsub=null;
     const ADM=(window.ADMIN_EMAILS||[]).map(x=>String(x).toLowerCase());
     const prov=new au.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});

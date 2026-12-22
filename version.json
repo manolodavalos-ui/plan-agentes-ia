@@ -1,1 +1,1 @@
-{"version": "1.6.2", "fecha": "2026-12-22", "notas": "Corrige el inicio de sesión con Google en celulares"}
+{"version": "1.6.3", "fecha": "2026-12-22", "notas": "La sesión se mantiene abierta hasta que tú la cierres"}
