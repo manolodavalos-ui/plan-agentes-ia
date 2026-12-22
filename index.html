@@ -112,7 +112,11 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #admin{margin-top:10px}.scroll{overflow-x:auto}
 .tbl{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:15px}
 .tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}.tbl th{font-size:13px;color:var(--mut);font-weight:600}.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
-#gate{position:fixed;inset:0;z-index:20;background:var(--band);color:#fff;display:grid;place-items:center;padding:24px}#gate[hidden]{display:none}
+#gate{position:fixed;inset:0;z-index:20;background:var(--band);color:#fff;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 24px) 24px 24px;overflow-y:auto}
+.gbtn{width:100%;background:#fff!important;color:#0b1f4b!important}.or{text-align:center;margin:18px 0 6px!important;font-size:14px}
+#eForm{display:grid;gap:6px}#eForm label{font-size:14px;color:#c9d2ec;margin-top:6px}#eForm label[hidden]{display:none}
+#eForm input{height:48px;border-radius:10px;border:1.5px solid #ffffff40;background:#ffffff12;color:#fff;padding:0 12px;font:16px "Red Hat Text",sans-serif}#eForm input:focus{outline:3px solid var(--ac);outline-offset:1px}
+#eForm button{margin-top:12px}.lnks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:10px 0 0!important}.lnk{background:none;color:#fff;padding:0;font-weight:600;font-size:14px;text-decoration:underline;min-height:40px}#gate[hidden]{display:none}
 .gcard{max-width:440px}.gcard h2{font-size:clamp(30px,7vw,42px);line-height:1.05;margin:0 0 14px}.gcard p{color:#c9d2ec;margin:0 0 22px}#gMsg{margin-top:14px;color:#ffb3cd}
 @media(max-width:760px){.hero .in{grid-template-columns:1fr}.timer .in{grid-template-columns:1fr;gap:14px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -194,7 +198,17 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   </section>
 </div></section>
 </div>
-<div id="gate" hidden><div class="gcard"><h2>Plan de agentes IA con Claude</h2><p>Entra con tu cuenta de Google para guardar tu avance y retomarlo en cualquier dispositivo. Cada persona tiene su propio progreso y sus notas.</p><button class="pri" id="gLogin">Entrar con Google</button><p id="gMsg" role="alert"></p></div></div>
+<div id="gate" hidden><div class="gcard"><h2>Plan de agentes IA con Claude</h2><p>Entra para guardar tu avance y retomarlo en cualquier dispositivo. Cada persona tiene su propio progreso y sus notas.</p>
+<button class="pri gbtn" id="gLogin">Entrar con Google</button>
+<p class="or">o con tu correo</p>
+<form id="eForm" novalidate>
+<label for="eName" id="eNameL" hidden>Tu nombre</label><input id="eName" autocomplete="name" hidden>
+<label for="eMail">Correo</label><input id="eMail" type="email" autocomplete="email" inputmode="email">
+<label for="ePass">Contraseña</label><input id="ePass" type="password" autocomplete="current-password" minlength="6">
+<button class="pri" id="eGo" type="submit">Entrar</button>
+</form>
+<p class="lnks"><button type="button" class="lnk" id="eMode">¿No tienes cuenta? Crear una</button><button type="button" class="lnk" id="eReset">Olvidé mi contraseña</button></p>
+<p id="gMsg" role="alert"></p></div></div>
 
 <nav class="tabs" aria-label="Menú"><button data-v="plan" aria-label="Plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>Plan</span></button><button data-v="avance" aria-label="Avance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></svg><span>Avance</span></button><button data-v="temas" aria-label="Temas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg><span>Temas</span></button><button data-v="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Ajustes</span><i class=dot id=updDot hidden></i></button></nav>
 
@@ -253,7 +267,7 @@ function week(){
 }
 function render(){hero();chips();week();avance();temas()}
 
-let ref=null,FB=null,saving=false,dirty=false,st=0,LK='planAgentes',me=null;
+let ref=null,FB=null,saving=false,dirty=false,st=0,LK='planAgentes',me=null,pendingName='';
 const sync=t=>{$('sync').textContent=t};
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
 const loadLocal=k=>{try{const l=JSON.parse(localStorage.getItem(k)||'null');return l&&l.done?{done:l.done,notes:l.notes||{}}:null}catch(e){return null}};
@@ -261,7 +275,7 @@ const doneN=d=>Object.keys(d).filter(k=>/^w\d+d\d$/.test(k)).length;
 function changed(){saveLocal();if(!ref)return;dirty=true;clearTimeout(st);st=setTimeout(flush,700)}
 async function flush(){
   if(!ref||saving)return;saving=true;sync('Guardando…');
-  while(dirty){dirty=false;const body={done:{...S.done},notes:{...S.notes},avance:doneN(S.done),nombre:(me&&me.displayName)||'',email:(me&&me.email)||'',updated:new Date().toISOString()};
+  while(dirty){dirty=false;const body={done:{...S.done},notes:{...S.notes},avance:doneN(S.done),nombre:(me&&me.displayName)||pendingName||'',email:(me&&me.email)||'',updated:new Date().toISOString()};
     try{await FB.setDoc(ref,body)}catch(e){sync('Sin conexión: se guardó en el dispositivo y se sincroniza al volver la red');saving=false;return}}
   saving=false;sync('Avance guardado en tu cuenta');
 }
@@ -288,7 +302,7 @@ $('play').onclick=play;
 $('skip').onclick=()=>{if(T.i<B.length-1){T.i++;T.left=B[T.i][1]*60;T.end=Date.now()+T.left*1000;drawT()}};
 $('reset').onclick=()=>{clearInterval(T.iv);T={i:0,left:600,run:false,end:0,iv:0};drawT()};
 $('tGo').onclick=()=>{$('timer').scrollIntoView({behavior:'smooth'});if(!T.run)play()};
-const APP_VERSION='1.4.0';
+const APP_VERSION='1.5.0';
 const OBJ={'Fase 1 · Fundamentos':'Escribir prompts claros y estructurados, la base de todo agente.','Fase 2 · Claude API':'Dominar la API: conversaciones, evaluaciones, herramientas y RAG.','Fase 3 · MCP y Claude Code':'Conectar Claude con tus sistemas y delegar trabajo en subagentes.','Fase 4 · Multiagente':'Construir agentes con el Agent SDK y coordinarlos entre sí.','Fase 5 · Operación':'Que tus sistemas sean confiables, baratos y seguros en producción.','Fase 6 · Proyecto final':'Un sistema multiagente real, de punta a punta, listo para tu portafolio.','Certificación (opcional)':'Prepararte para la Claude Certified Architect – Foundations.'};
 const PH=[...new Set(W.map(w=>w.p))].map(p=>({p,o:OBJ[p]||'',w:W.map((x,i)=>x.p===p?i:-1).filter(i=>i>=0)}));
 const wDone=w=>W[w].d.filter((_,i)=>S.done[key(w,i)]).length;
@@ -348,18 +362,31 @@ const nextOf=d=>{for(let w=0;w<W.length;w++)for(let i=0;i<6;i++)if(!d[key(w,i)])
     const ADM=(window.ADMIN_EMAILS||[]).map(x=>String(x).toLowerCase());
     const prov=new au.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
     const login=async()=>{$('gMsg').textContent='';try{await au.signInWithPopup(auth,prov)}catch(e){if(e&&/popup/.test(e.code||''))au.signInWithRedirect(auth,prov);else $('gMsg').textContent='No se pudo entrar ('+(e.code||'error')+'). Intenta de nuevo.'}};
-    $('gLogin').onclick=login;$('aLogin').onclick=login;
+    $('gLogin').onclick=login;$('aLogin').onclick=()=>{$('gate').hidden=false};
+    const ERR={'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'No hay una cuenta con ese correo. Crea una.','auth/email-already-in-use':'Ese correo ya tiene cuenta; entra con él o con Google.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/invalid-email':'Escribe un correo válido.','auth/missing-password':'Escribe tu contraseña.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos.','auth/network-request-failed':'Sin conexión a internet.'};
+    const msg=(e,t)=>{$('gMsg').textContent=t||ERR[e&&e.code]||('No se pudo completar ('+((e&&e.code)||'error')+').')};
+    let reg=false;
+    $('eMode').onclick=()=>{reg=!reg;$('eName').hidden=$('eNameL').hidden=!reg;$('eGo').textContent=reg?'Crear cuenta':'Entrar';$('eMode').textContent=reg?'Ya tengo cuenta: entrar':'¿No tienes cuenta? Crear una';$('ePass').autocomplete=reg?'new-password':'current-password';$('gMsg').textContent=''};
+    $('eForm').onsubmit=async e=>{e.preventDefault();const m=$('eMail').value.trim(),pw=$('ePass').value,n=$('eName').value.trim();
+      if(reg&&!n)return msg(null,'Escribe tu nombre.');
+      $('eGo').disabled=true;$('gMsg').textContent=reg?'Creando tu cuenta…':'Entrando…';
+      try{if(reg){pendingName=n;const c=await au.createUserWithEmailAndPassword(auth,m,pw);await au.updateProfile(c.user,{displayName:n});$('who').textContent='Hola, '+n.split(' ')[0];$('accName').textContent=n;dirty=true;flush()}
+        else await au.signInWithEmailAndPassword(auth,m,pw);
+        $('ePass').value='';$('gMsg').textContent=''}
+      catch(err){msg(err)}finally{$('eGo').disabled=false}};
+    $('eReset').onclick=async()=>{const m=$('eMail').value.trim();if(!m)return msg(null,'Escribe tu correo arriba y vuelve a tocar "Olvidé mi contraseña".');
+      try{await au.sendPasswordResetEmail(auth,m);msg(null,'Te enviamos un correo a '+m+' para crear una contraseña nueva. Revisa también spam.')}catch(err){msg(err)}};
     $('logout').onclick=()=>au.signOut(auth);
     au.getRedirectResult(auth).catch(()=>{});
     au.onAuthStateChanged(auth,u=>{
       if(unsub){unsub();unsub=null}ref=null;dirty=false;me=u;
-      $('logout').hidden=!u;$('gate').hidden=!!u;$('admCard').hidden=true;$('admin').hidden=true;$('aLogin').hidden=!!u;$('accName').textContent=u?(u.displayName||'Tu cuenta'):'Sin sesión';$('accMail').textContent=u?(u.email||''):'Inicia sesión para guardar tu avance en la nube.';
+      $('logout').hidden=!u;$('gate').hidden=!!u;$('admCard').hidden=true;$('admin').hidden=true;$('aLogin').hidden=!!u;$('accName').textContent=u?(u.displayName||pendingName||'Tu cuenta'):'Sin sesión';$('accMail').textContent=u?(u.email||''):'Inicia sesión para guardar tu avance en la nube.';
       if(!u){LK='planAgentes';S={done:{},notes:{}};$('who').textContent='';render();sync('Entra con Google para ver tu avance');return}
       LK='planAgentes:'+u.uid;
       const local=loadLocal(LK),anon=!local&&loadLocal('planAgentes');
       if(anon){try{localStorage.removeItem('planAgentes')}catch(e){}}
       S=local||anon||{done:{},notes:{}};sel=(nextP()||[W.length-1])[0];render();
-      $('who').textContent='Hola, '+((u.displayName||u.email||'').split(' ')[0]);
+      $('who').textContent='Hola, '+((u.displayName||pendingName||u.email||'').split(' ')[0]);
       if(u.email&&ADM.includes(u.email.toLowerCase()))$('admCard').hidden=false;
       ref=fs.doc(db,'progreso',u.uid);sync('Sincronizando…');let first=true,migrate=!!anon;
       unsub=fs.onSnapshot(ref,s=>{
