@@ -4,7 +4,7 @@
 - `contenido/<id>.json`: material de cada sesión (lección, diagrama, código, quiz, tarjetas, ejercicio, video).
 - `media/<id>.mp4` y `media/<id>.jpg`: video de la sesión y su portada.
 
-Regenerar videos (requiere ffmpeg y Pillow; fuentes Liberation Sans):
+Regenerar videos (requiere ffmpeg, Pillow y numpy; fuentes Red Hat en tools/fonts, licencia OFL):
 
     python3 tools/make_video.py media contenido/w1d1.json contenido/w1d2.json
 
