@@ -79,5 +79,14 @@
  },
  "id": "w1d3",
  "actualizado": "2026-12-22",
- "video": "media/w1d3.mp4"
+ "video": "media/w1d3.mp4",
+ "narracion": [
+  "Bienvenido a la tercera sesión. Hoy vemos a fondo las cuatro D y terminas el curso para obtener tu certificado.",
+  "Delegación: decidir qué trabajo hace la inteligencia artificial y qué haces tú. Para eso necesitas entender el problema, y saber qué hace bien la IA y qué no.",
+  "Descripción: comunicar con claridad tres cosas. El resultado que quieres, cómo quieres que se trabaje, y cómo quieres que se comporte la IA.",
+  "Discernimiento: evaluar con ojo crítico lo que produce la IA, su forma de razonar y su comportamiento. Descripción y discernimiento forman un ciclo: describes, evalúas y ajustas.",
+  "Diligencia: hacerte responsable de lo que haces con la IA. Sé transparente sobre su uso y verifica antes de compartir. Al terminar el curso obtienes tu certificado.",
+  "Este es el ciclo: describes lo que quieres, Claude responde, evalúas con discernimiento y ajustas tu descripción. Se repite hasta lograr el resultado.",
+  "Ahora te toca a ti. Termina AI Fluency, descarga tu certificado y haz el quiz en la app."
+ ]
 }

@@ -65,5 +65,13 @@
  },
  "id": "w1d6",
  "actualizado": "2026-12-22",
- "video": "media/w1d6.mp4"
+ "video": "media/w1d6.mp4",
+ "narracion": [
+  "Llegó el sábado de proyecto. Hoy escribes cinco prompts para un caso real de tu trabajo y comparas los resultados.",
+  "Elige una tarea de tu negocio que repitas seguido. Por ejemplo, responder dudas de clientes, describir productos o resumir pólizas.",
+  "Escribirás cinco versiones del prompt, de la más simple a la más completa, y compararás las respuestas con criterios claros. Así practicas el ciclo de descripción y discernimiento con evidencia.",
+  "Al terminar tendrás tu primer prompt de calidad, listo para reutilizar, y la base de las evaluaciones que verás en la semana dos.",
+  "Esta es la ruta: elige la tarea, define tres criterios de calidad, escribe cinco versiones, califica cada una del uno al cinco, y elige la mejor anotando por qué.",
+  "Ahora te toca a ti. Manos a la obra, y anota tus resultados en la bitácora de la app. ¡Felicidades por terminar tu primera semana!"
+ ]
 }

@@ -77,5 +77,13 @@
  },
  "id": "w1d2",
  "actualizado": "2026-12-22",
- "video": "media/w1d2.mp4"
+ "video": "media/w1d2.mp4",
+ "narracion": [
+  "Bienvenido a la segunda sesión. Hoy empiezas el curso AI Fluency y conoces los tres modos de trabajar con inteligencia artificial.",
+  "AI Fluency es la capacidad de trabajar con la inteligencia artificial de forma efectiva, eficiente, ética y segura. El curso lo desarrollaron Anthropic y los profesores Rick Dakan y Joseph Feller.",
+  "Hay tres formas de colaborar con la inteligencia artificial. En la automatización, la IA ejecuta una tarea que tú defines. En el aumento, piensas y creas junto con ella. Y en la agencia, la configuras para que actúe por su cuenta. Los agentes que vas a construir viven en este último modo.",
+  "Todo el marco se apoya en cuatro competencias, las cuatro D: delegación, descripción, discernimiento y diligencia. Hoy las conoces; mañana las vemos a fondo.",
+  "Aquí tienes los tres modos lado a lado: automatización, aumento y agencia. Piensa en cuál usas hoy en tu trabajo.",
+  "Ahora te toca a ti. Avanza en los módulos uno y dos de AI Fluency, y luego haz el quiz y el ejercicio en la app."
+ ]
 }

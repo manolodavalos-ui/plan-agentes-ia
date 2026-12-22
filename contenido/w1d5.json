@@ -86,5 +86,14 @@
  },
  "id": "w1d5",
  "actualizado": "2026-12-22",
- "video": "media/w1d5.mp4"
+ "video": "media/w1d5.mp4",
+ "narracion": [
+  "Bienvenido a la quinta sesión. Hoy ves cómo pedir el formato, hacer que Claude razone, usar ejemplos y reducir las alucinaciones.",
+  "Formato de salida: pide el formato exacto, como JSON, una tabla o viñetas, y muéstralo con un ejemplo. Para datos estructurados confiables, usa las salidas estructuradas de la API.",
+  "Pensar paso a paso: pedirle a Claude que razone antes de responder mejora las tareas complejas. Puedes pedirle que piense en una sección y responda en otra.",
+  "Ejemplos: de uno a tres ejemplos de entrada y salida enseñan el estilo mejor que cualquier explicación.",
+  "Para evitar alucinaciones, dale permiso de decir no sé, y pídele que cite la parte del documento en la que se basa. Al final, combinas todo en prompts completos para casos reales.",
+  "Este es el orden de un prompt completo: rol y contexto, datos en XML, ejemplos, pedir que razone primero, el formato exacto, y permiso para decir no sé.",
+  "Ahora te toca a ti. Practica los capítulos cinco a nueve del tutorial, y luego haz el quiz y el ejercicio en la app."
+ ]
 }

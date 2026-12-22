@@ -85,5 +85,14 @@
  },
  "id": "w1d4",
  "actualizado": "2026-12-22",
- "video": "media/w1d4.mp4"
+ "video": "media/w1d4.mp4",
+ "narracion": [
+  "Bienvenido a la cuarta sesión. Hoy aprendes a escribir prompts claros: estructura, claridad, roles y datos.",
+  "Primero, la estructura básica. Una llamada a la API lleva un mensaje de usuario y, si quieres, un system prompt con instrucciones generales.",
+  "Segundo, sé claro y directo. Escribe como si le explicaras la tarea a un colega nuevo y brillante, pero sin contexto. Si a esa persona le faltaría información, a Claude también.",
+  "Tercero, los roles. Darle un rol a Claude, por ejemplo, eres un auditor de seguros con veinte años de experiencia, cambia el tono, el vocabulario y la precisión de la respuesta.",
+  "Cuarto, separa los datos de las instrucciones. Envuelve los datos en etiquetas XML, como la etiqueta documento, para que Claude no confunda el contenido con las órdenes.",
+  "Así se arma un buen prompt: el rol, el contexto, la tarea concreta, los datos entre etiquetas, y el formato que quieres en la respuesta.",
+  "Ahora te toca a ti. Practica los capítulos uno a cuatro del tutorial, y luego haz el quiz y el ejercicio en la app."
+ ]
 }

@@ -1,5 +1,5 @@
 {
- "version": "2026.12.4",
+ "version": "2026.12.5",
  "actualizado": "2026-12-22",
  "recursos": {
   "docs": {
@@ -652,6 +652,11 @@
   }
  ],
  "novedades": [
+  {
+   "fecha": "2026-12-22",
+   "version": "2026.12.5",
+   "texto": "Los 6 videos de la semana 1 ahora tienen narración con voz."
+  },
   {
    "fecha": "2026-12-22",
    "version": "2026.12.4",
