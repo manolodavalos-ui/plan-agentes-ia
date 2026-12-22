@@ -109,7 +109,9 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .go{background:none;color:var(--ac);padding:0;font-weight:700;min-height:40px}
 .sets{display:grid;gap:14px;max-width:720px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}.card h3{font-size:20px;margin-bottom:8px}.accn{font-weight:600;margin:0}
 @media(max-width:560px){.avtop{grid-template-columns:1fr;justify-items:center}.stats{width:100%}}
-#admin{margin-top:10px}.scroll{overflow-x:auto}
+#admin{margin-top:10px}
+.ban{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--acs);color:var(--ink);padding:12px max(5vw,16px);padding-top:max(12px,calc(env(safe-area-inset-top) + 8px));font-weight:600}.ban[hidden]{display:none}.ban button{background:var(--ac);color:#fff;min-height:40px}
+.nvh{margin:16px 0 6px;font-size:16px}.nov{list-style:none;margin:0;padding:0;display:grid;gap:8px}.nov li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;font-size:15px}.nov b{color:var(--ac);font-weight:600}.scroll{overflow-x:auto}
 .tbl{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:15px}
 .tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}.tbl th{font-size:13px;color:var(--mut);font-weight:600}.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
 #gate{position:fixed;inset:0;z-index:20;background:var(--band);color:#fff;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 24px) 24px 24px;overflow-y:auto}
@@ -124,6 +126,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 </head>
 <body>
 <div class="view" id="vPlan">
+<div class="ban" id="novBan" hidden><span id="novTxt"></span><button id="novOk">Entendido</button></div>
 <header class="band hero"><div class="in">
   <div>
     <h1>Plan de agentes IA con Claude</h1>
@@ -191,6 +194,10 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     <div class="row"><button class="pri" id="upd">Buscar actualización</button><button id="inst" hidden class="ghost" style="color:var(--ink)">Instalar app</button></div>
     <p class="mut" id="updMsg" role="status"></p>
   </div>
+  <div class="card"><h3>Contenido del curso</h3>
+    <p class="accn">Versión del contenido <span id="cVer"></span></p><p class="mut" id="cFecha"></p>
+    <h4 class="nvh">Novedades</h4><ul class="nov" id="novList"></ul>
+  </div>
   <div class="card" id="admCard" hidden><h3>Administración</h3><p class="mut">Avance de todas las personas que toman el curso.</p><div class="row"><button class="pri" id="admBtn">Ver alumnos</button></div></div>
   <section id="admin" hidden>
     <div class="whead"><div><h3>Alumnos</h3><p id="admCount"></p></div><button class="ghost" style="color:var(--ink)" onclick="document.getElementById('admin').hidden=true">Cerrar</button></div>
@@ -215,54 +222,40 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <script src="config.js"></script>
 <script>
 {
-const R={docs:['Docs de Claude','https://docs.claude.com'],aca:['Anthropic Academy','https://www.anthropic.com/learn'],tut:['Tutorial de prompts','https://github.com/anthropics/prompt-eng-interactive-tutorial'],api:['Building with the Claude API','https://anthropic.skilljar.com/claude-with-the-anthropic-api'],sk:['Cursos en Skilljar','https://anthropic.skilljar.com/'],sub:['Introduction to subagents','https://anthropic.skilljar.com/introduction-to-subagents'],bea:['Building effective agents','https://www.anthropic.com/engineering/building-effective-agents'],mars:['Multi-agent research system','https://www.anthropic.com/engineering/multi-agent-research-system'],sdk:['Guía del Agent SDK','https://claude.com/blog/building-agents-with-the-claude-agent-sdk'],ps:['Curso en Pluralsight','https://www.pluralsight.com/courses/building-claude-agent-sdk'],kk:['Laboratorio KodeKloud','https://kodekloud.com/courses/learn-by-doing-building-ai-agents-with-claude-agent-sdk']};
-const W=[
- {p:'Fase 1 · Fundamentos',g:'Prompts claros y estructurados',d:[['Instalar Python y VS Code, crear la API key con límite de gasto e inscribirte en Anthropic Academy','docs'],['AI Fluency: módulos 1 y 2','aca'],['Terminar AI Fluency y obtener el certificado','aca'],['Tutorial de prompts, capítulos 1–4: estructura, claridad y roles','tut'],['Tutorial de prompts, capítulos 5–9: XML, ejemplos y razonamiento paso a paso','tut'],['Proyecto: 5 prompts para un caso de tu trabajo y comparar resultados','']]},
- {p:'Fase 2 · Claude API',g:'Conversaciones y evaluaciones',d:[['Introducción, modelos y acceso a la API; tu primera llamada','api'],['Conversaciones de varios turnos y system prompts','api'],['Temperatura, streaming y salida estructurada (JSON)','api'],['Evaluación de prompts: flujo típico y datos de prueba','api'],['Calificar resultados con código y con el modelo','api'],['Proyecto: chatbot de consola con system prompt y eval de 10 casos','']]},
- {p:'Fase 2 · Claude API',g:'Herramientas y conocimiento',d:[['Técnicas de prompt engineering del curso y su ejercicio','api'],['Tool use: funciones, esquemas y manejo de bloques','api'],['Tool use de varios turnos y herramientas integradas','api'],['RAG: dividir documentos, embeddings y búsqueda híbrida','api'],['Extended thinking, imágenes, PDFs, citas y prompt caching','api'],['Proyecto: asistente con 2 herramientas y RAG sobre tus documentos','']]},
- {p:'Fase 3 · MCP y Claude Code',g:'Model Context Protocol',d:[['Introduction to MCP: clientes, servidores y conceptos','sk'],['Crear un servidor MCP con herramientas','sk'],['Resources y prompts en MCP','sk'],['MCP Advanced Topics: sampling, notificaciones y transportes','sk'],['Conectar tu servidor a Claude y depurarlo con MCP Inspector','sk'],['Proyecto: servidor MCP con datos de un negocio (inventario o clientes)','']]},
- {p:'Fase 3 · MCP y Claude Code',g:'Claude Code y subagentes',d:[['Claude Code in Action: instalación, contexto y CLAUDE.md','sk'],['Comandos, hooks e integración con MCP','sk'],['Curso Introduction to subagents','sub'],['Diseñar subagentes (rol, herramientas, contexto aislado) y crear 2','sub'],['Curso Introduction to Agent Skills: qué son y cómo crearlas','sk'],['Proyecto: flujo con 2 subagentes (revisor y tester) sobre una app tuya','']]},
- {p:'Fase 4 · Multiagente',g:'Un agente bien hecho',d:[['Leer Building effective agents: los 5 patrones de flujo','bea'],['Agent SDK: instalación, ciclo del agente y primer agente','sdk'],['Herramientas integradas, propias y MCP dentro del SDK','sdk'],['Permisos, sesiones y hooks','sdk'],['Manejo de contexto y memoria','sdk'],['Proyecto: un agente que resuelve una tarea de principio a fin','']]},
- {p:'Fase 4 · Multiagente',g:'Varios agentes coordinados',d:[['Leer How we built our multi-agent research system','mars'],['Subagentes en el SDK: especialistas y delegación','sdk'],['Orquestador-trabajadores: dividir, paralelizar y combinar','sdk'],['Traspasos entre agentes y sus límites','sdk'],['Curso de Pluralsight o laboratorio de KodeKloud','ps'],['Proyecto: sistema de 3 agentes (orquestador + 2 especialistas)','']]},
- {p:'Fase 5 · Operación',g:'Confiable, barato y seguro',d:[['Evals para agentes: casos, métricas y modelo como juez','docs'],['Observabilidad: logs, trazas y depuración','docs'],['Costos: modelo por agente, caching, límites y lotes','docs'],['Seguridad: permisos mínimos, inyección de prompts y aprobación humana','docs'],['Despliegue: errores, reintentos y Managed Agents','docs'],['Aplicar todo al sistema de la semana 7','']]},
- {p:'Fase 6 · Proyecto final',g:'Diseño y construcción',d:[['Definir alcance, riesgos y criterios de éxito',''],['Diseñar la arquitectura: agentes, herramientas y traspasos',''],['Construir el orquestador',''],['Construir el primer agente especialista',''],['Construir el segundo agente especialista',''],['Integrar todo y hacer una prueba completa','']]},
- {p:'Fase 6 · Proyecto final',g:'Calidad y cierre',d:[['Escribir la suite de evals',''],['Corregir las fallas que encontraron los evals',''],['Optimizar costos y revisar la seguridad',''],['Documentar arquitectura y operación',''],['Grabar una demo para tu portafolio',''],['Retrospectiva y siguiente proyecto','']]},
- {p:'Certificación (opcional)',g:'Preparación para la CCA-F',d:[['Leer la guía oficial del examen y sus dominios','sk'],['Repasar tu bitácora en los dominios con más peso',''],['Primer examen de práctica, sin ayuda','sk'],['Estudiar los temas que fallaste',''],['Segundo examen de práctica','sk'],['Revisar el acceso por el Claude Partner Network','sk']]}
-];
-const DN=['Lun','Mar','Mié','Jue','Vie','Sáb'],TOTAL=W.length*6;
+let R={},W=[],OBJ={},PH=[],TOTAL=0,CURSO=null,IDS=new Set();
+const DN=['Lun','Mar','Mié','Jue','Vie','Sáb'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key=(w,i)=>'w'+(w+1)+'d'+(i+1);
+const key=(w,i)=>W[w].d[i][2];
 const fmt=v=>{const d=new Date(String(v)+'T12:00');return isNaN(d)?'':d.toLocaleDateString('es-MX',{day:'numeric',month:'short'})};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 let S={done:{},notes:{}},sel=0,open={};
 try{const l=JSON.parse(localStorage.getItem('planAgentes')||'null');if(l&&l.done)S={done:l.done,notes:l.notes||{}}}catch(e){}
-const nextP=()=>{for(let w=0;w<W.length;w++)for(let i=0;i<6;i++)if(!S.done[key(w,i)])return[w,i];return null};
-sel=(nextP()||[W.length-1])[0];
+const nextP=()=>{for(let w=0;w<W.length;w++)for(let i=0;i<W[w].d.length;i++)if(!S.done[key(w,i)])return[w,i];return null};
 
 function hero(){
-  const n=Object.keys(S.done).filter(k=>/^w\d+d\d$/.test(k)).length,pc=Math.round(n/TOTAL*100);
+  const n=doneN(S.done),pc=Math.round(n/TOTAL*100);
   $('pct').textContent=pc;$('pbar').style.width=pc+'%';$('count').textContent=n+' de '+TOTAL+' sesiones completadas';
   const p=nextP(),r=$('tRes');
   if(!p){$('tWhen').textContent='Plan completo';$('tText').textContent='Terminaste todas las sesiones. Es momento de tu siguiente proyecto.';r.hidden=true;$('tDone').hidden=true;return}
   const [w,i]=p,it=W[w].d[i];$('tDone').hidden=false;
-  $('tWhen').textContent='Semana '+(w+1)+' · '+DN[i]+' · '+W[w].p;
+  $('tWhen').textContent=W[w].t+' · '+W[w].d[i][3]+' · '+W[w].p;
   $('tText').textContent=it[0];
   if(it[1]){r.hidden=false;r.href=R[it[1]][1];r.textContent='Abrir '+R[it[1]][0]+' ↗'}else r.hidden=true;
 }
 function chips(){
   $('chips').innerHTML=W.map((w,x)=>{const n=w.d.filter((_,i)=>S.done[key(x,i)]).length;
-    return '<button class="chip" data-w="'+x+'" aria-current="'+(x===sel)+'"><span>'+(x<10?'Semana '+(x+1):'Certif.')+'</span><small>'+n+' de 6</small><span class="mini"><i style="width:'+(n/6*100)+'%"></i></span></button>'}).join('');
+    return '<button class="chip" data-w="'+x+'" aria-current="'+(x===sel)+'"><span>'+esc(W[x].t)+'</span><small>'+n+' de '+w.d.length+'</small><span class="mini"><i style="width:'+(n/w.d.length*100)+'%"></i></span></button>'}).join('');
 }
 function week(){
-  const w=W[sel];$('wTitle').textContent=(sel<10?'Semana '+(sel+1)+' · ':'')+w.p;$('wGoal').textContent=w.g;
+  const w=W[sel];$('wTitle').textContent=(w.t.startsWith('Semana')?w.t+' · ':'')+w.p;$('wGoal').textContent=w.g;
   $('prev').disabled=sel===0;$('next').disabled=sel===W.length-1;
   $('days').innerHTML=w.d.map((it,i)=>{const k=key(sel,i),d=S.done[k],has=S.notes[k];
-    return '<li class="day'+(d?' done':'')+'" data-k="'+k+'"><button class="chk" aria-pressed="'+!!d+'" aria-label="Marcar '+DN[i]+' como hecho">'+ico+'</button><div><span class="dn">'+DN[i]+(i===5?' · proyecto':'')+'</span><p class="txt">'+esc(it[0])+'</p><div class="meta">'+
+    return '<li class="day'+(d?' done':'')+'" data-k="'+k+'"><button class="chk" aria-pressed="'+!!d+'" aria-label="Marcar '+it[3]+' como hecho">'+ico+'</button><div><span class="dn">'+it[3]+(it[4]?' · proyecto':'')+'</span><p class="txt">'+esc(it[0])+'</p><div class="meta">'+
     (it[1]?'<a href="'+R[it[1]][1]+'" target="_blank" rel="noopener">'+esc(R[it[1]][0])+' ↗</a>':'')+
     '<button class="nb">'+(open[k]?'Ocultar nota':has?'Ver nota':'Agregar nota')+'</button>'+(d?'<span>Hecho el '+esc(fmt(d))+'</span>':'')+'</div>'+
-    (open[k]?'<textarea placeholder="Qué aprendiste, dudas, qué sigue…" aria-label="Nota de '+DN[i]+'"></textarea>':'')+'</div></li>'}).join('');
+    (open[k]?'<textarea placeholder="Qué aprendiste, dudas, qué sigue…" aria-label="Nota de '+it[3]+'"></textarea>':'')+'</div></li>'}).join('');
   $('days').querySelectorAll('textarea').forEach(t=>{t.value=S.notes[t.closest('li').dataset.k]||''});
 }
 function render(){hero();chips();week();avance();temas()}
@@ -271,7 +264,7 @@ let ref=null,FB=null,saving=false,dirty=false,st=0,LK='planAgentes',me=null,pend
 const sync=t=>{$('sync').textContent=t};
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
 const loadLocal=k=>{try{const l=JSON.parse(localStorage.getItem(k)||'null');return l&&l.done?{done:l.done,notes:l.notes||{}}:null}catch(e){return null}};
-const doneN=d=>Object.keys(d).filter(k=>/^w\d+d\d$/.test(k)).length;
+const doneN=d=>Object.keys(d).filter(k=>IDS.has(k)).length;
 function changed(){saveLocal();if(!ref)return;dirty=true;clearTimeout(st);st=setTimeout(flush,700)}
 async function flush(){
   if(!ref||saving)return;saving=true;sync('Guardando…');
@@ -302,9 +295,7 @@ $('play').onclick=play;
 $('skip').onclick=()=>{if(T.i<B.length-1){T.i++;T.left=B[T.i][1]*60;T.end=Date.now()+T.left*1000;drawT()}};
 $('reset').onclick=()=>{clearInterval(T.iv);T={i:0,left:600,run:false,end:0,iv:0};drawT()};
 $('tGo').onclick=()=>{$('timer').scrollIntoView({behavior:'smooth'});if(!T.run)play()};
-const APP_VERSION='1.5.0';
-const OBJ={'Fase 1 · Fundamentos':'Escribir prompts claros y estructurados, la base de todo agente.','Fase 2 · Claude API':'Dominar la API: conversaciones, evaluaciones, herramientas y RAG.','Fase 3 · MCP y Claude Code':'Conectar Claude con tus sistemas y delegar trabajo en subagentes.','Fase 4 · Multiagente':'Construir agentes con el Agent SDK y coordinarlos entre sí.','Fase 5 · Operación':'Que tus sistemas sean confiables, baratos y seguros en producción.','Fase 6 · Proyecto final':'Un sistema multiagente real, de punta a punta, listo para tu portafolio.','Certificación (opcional)':'Prepararte para la Claude Certified Architect – Foundations.'};
-const PH=[...new Set(W.map(w=>w.p))].map(p=>({p,o:OBJ[p]||'',w:W.map((x,i)=>x.p===p?i:-1).filter(i=>i>=0)}));
+const APP_VERSION='1.6.0';
 const wDone=w=>W[w].d.filter((_,i)=>S.done[key(w,i)]).length;
 function avance(){
   const n=doneN(S.done),pc=n/TOTAL,np=nextP();
@@ -315,10 +306,10 @@ function avance(){
   $('stats').innerHTML=st.map(x=>'<div class="stat"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join('')+(last?'<p class="mut" style="grid-column:1/-1">Última sesión: '+esc(fmt(last))+'</p>':'');
   $('phBars').innerHTML=PH.map(f=>{const tot=f.w.length*6,d=f.w.reduce((a,w)=>a+wDone(w),0);
     return '<div class="ph"><header><h4>'+esc(f.p)+'</h4><span class="num">'+d+' de '+tot+'</span></header><p>'+esc(f.o)+'</p><span class="mini"><i style="width:'+(d/tot*100)+'%"></i></span></div>'}).join('');
-  $('heat').innerHTML='<div class="hhead"><span></span>'+DN.map(d=>'<span>'+d+'</span>').join('')+'</div>'+W.map((w,x)=>'<button class="hrow" data-w="'+x+'" aria-label="Abrir semana '+(x+1)+'"><span>'+(x<10?'Sem. '+(x+1):'Certif.')+'</span>'+w.d.map((_,i)=>'<i class="'+(S.done[key(x,i)]?'d':np&&np[0]===x&&np[1]===i?'n':'')+'"></i>').join('')+'</button>').join('');
+  $('heat').innerHTML='<div class="hhead"><span></span>'+DN.map(d=>'<span>'+d+'</span>').join('')+'</div>'+W.map((w,x)=>'<button class="hrow" data-w="'+x+'" aria-label="Abrir semana '+(x+1)+'"><span>'+esc(W[x].t.replace('Semana','Sem.').replace('Certificación','Certif.'))+'</span>'+w.d.map((_,i)=>'<i class="'+(S.done[key(x,i)]?'d':np&&np[0]===x&&np[1]===i?'n':'')+'"></i>').join('')+'</button>').join('');
 }
 function temas(){
-  $('temasList').innerHTML=PH.map(f=>'<div class="tph"><h3>'+esc(f.p)+'</h3><p>'+esc(f.o)+'</p>'+f.w.map(w=>'<div class="twk"><header><h4>'+(w<10?'Semana '+(w+1)+' · ':'')+esc(W[w].g)+'</h4><span>'+wDone(w)+' de 6</span></header><ul>'+W[w].d.map((it,i)=>{const ok=S.done[key(w,i)];return '<li class="'+(ok?'ok':'')+'"><b>'+(ok?'✓':'·')+'</b><span>'+DN[i]+': '+esc(it[0])+'</span></li>'}).join('')+'</ul><button class="go" data-w="'+w+'">Ir a esta semana →</button></div>').join('')+'</div>').join('');
+  $('temasList').innerHTML=PH.map(f=>'<div class="tph"><h3>'+esc(f.p)+'</h3><p>'+esc(f.o)+'</p>'+f.w.map(w=>'<div class="twk"><header><h4>'+(W[w].t.startsWith('Semana')?esc(W[w].t)+' · ':'')+esc(W[w].g)+'</h4><span>'+wDone(w)+' de '+W[w].d.length+'</span></header><ul>'+W[w].d.map((it,i)=>{const ok=S.done[key(w,i)];return '<li class="'+(ok?'ok':'')+'"><b>'+(ok?'✓':'·')+'</b><span>'+esc(it[3])+': '+esc(it[0])+'</span></li>'}).join('')+'</ul><button class="go" data-w="'+w+'">Ir a esta semana →</button></div>').join('')+'</div>').join('');
 }
 const VIEWS=['plan','avance','temas','ajustes'];
 function show(v){if(!VIEWS.includes(v))v='plan';for(const x of VIEWS)$('v'+x[0].toUpperCase()+x.slice(1)).hidden=x!==v;
@@ -346,11 +337,31 @@ $('upd').onclick=async()=>{
 };
 checkUpd(false);
 $('accName').textContent='Sin cuenta';$('accMail').textContent='Las cuentas se activan cuando se configure Firebase.';
-render();drawT();show(location.hash.slice(1));
+function loadCurso(c){CURSO=c;R={};for(const[k,v]of Object.entries(c.recursos||{}))if(v&&/^https:\/\//.test(v.url))R[k]=[String(v.nombre),v.url];
+  const F={};OBJ={};for(const f of c.fases||[]){F[f.id]=f;OBJ[f.nombre]=f.objetivo||''}
+  W=(c.semanas||[]).map(w=>({p:(F[w.fase]||{}).nombre||'',g:w.meta||'',t:w.titulo||'',d:(w.sesiones||[]).map(x=>[String(x.tema),R[x.recurso]?x.recurso:'',String(x.id),String(x.dia||''),!!x.proyecto])})).filter(w=>w.d.length);
+  IDS=new Set(W.flatMap(w=>w.d.map(x=>x[2])));TOTAL=IDS.size;
+  PH=[...new Set(W.map(w=>w.p))].map(p=>({p,o:OBJ[p]||'',w:W.map((x,i)=>x.p===p?i:-1).filter(i=>i>=0)}));}
+function novedades(){
+  $('cVer').textContent=String(CURSO.version||'');$('cFecha').textContent=CURSO.actualizado?'Actualizado el '+fmt(String(CURSO.actualizado)):'';
+  const nv=(CURSO.novedades||[]).slice(0,8);
+  $('novList').innerHTML=nv.map(n=>'<li><b>'+esc(fmt(String(n.fecha)))+'</b><span>'+esc(n.texto)+'</span></li>').join('')||'<li>Sin novedades.</li>';
+  let seen=null;try{seen=localStorage.getItem('cursoVisto')}catch(e){}
+  const v=String(CURSO.version||'');
+  if(seen&&seen!==v&&nv[0]){$('novBan').hidden=false;$('novTxt').textContent='El curso se actualizó: '+nv[0].texto}
+  else{try{localStorage.setItem('cursoVisto',v)}catch(e){}}
+  $('novOk').onclick=()=>{$('novBan').hidden=true;try{localStorage.setItem('cursoVisto',v)}catch(e){}};
+}
+const boot=(async()=>{let c=null;
+  try{const r=await fetch('curso.json',{cache:'no-cache'});if(r.ok)c=await r.json()}catch(e){}
+  if(!c||!Array.isArray(c.semanas)){$('tText').textContent='No se pudo cargar el curso. Revisa tu conexión y vuelve a abrir la app.';return false}
+  loadCurso(c);sel=(nextP()||[W.length-1])[0];render();novedades();return true})();
+drawT();show(location.hash.slice(1));
 
-const clean=d=>{const dn={},nt={};for(const[k,v]of Object.entries(d.done||{}))if(/^w\d+d\d$/.test(k)&&typeof v==='string')dn[k]=v;for(const[k,v]of Object.entries(d.notes||{}))if(/^w\d+d\d$/.test(k)&&typeof v==='string')nt[k]=v;return{done:dn,notes:nt}};
-const nextOf=d=>{for(let w=0;w<W.length;w++)for(let i=0;i<6;i++)if(!d[key(w,i)])return'Semana '+(w+1)+' · '+DN[i];return'Terminado'};
+const clean=d=>{const dn={},nt={};for(const[k,v]of Object.entries(d.done||{}))if(/^[\w-]{1,60}$/.test(k)&&typeof v==='string')dn[k]=v;for(const[k,v]of Object.entries(d.notes||{}))if(/^[\w-]{1,60}$/.test(k)&&typeof v==='string')nt[k]=v;return{done:dn,notes:nt}};
+const nextOf=d=>{for(let w=0;w<W.length;w++)for(let i=0;i<W[w].d.length;i++)if(!d[key(w,i)])return W[w].t+' · '+W[w].d[i][3];return'Terminado'};
 (async()=>{
+  if(!(await boot))return;
   const cfg=window.FIREBASE_CONFIG;
   if(!cfg||!cfg.apiKey){sync('Tu avance se guarda en este dispositivo');return}
   $('gate').hidden=false;
@@ -370,7 +381,7 @@ const nextOf=d=>{for(let w=0;w<W.length;w++)for(let i=0;i<6;i++)if(!d[key(w,i)])
     $('eForm').onsubmit=async e=>{e.preventDefault();const m=$('eMail').value.trim(),pw=$('ePass').value,n=$('eName').value.trim();
       if(reg&&!n)return msg(null,'Escribe tu nombre.');
       $('eGo').disabled=true;$('gMsg').textContent=reg?'Creando tu cuenta…':'Entrando…';
-      try{if(reg){pendingName=n;const c=await au.createUserWithEmailAndPassword(auth,m,pw);await au.updateProfile(c.user,{displayName:n});$('who').textContent='Hola, '+n.split(' ')[0];$('accName').textContent=n;dirty=true;flush()}
+      try{if(reg){pendingName=n;const c=await au.createUserWithEmailAndPassword(auth,m,pw);await au.updateProfile(c.user,{displayName:n});au.sendEmailVerification(c.user).catch(()=>{});$('who').textContent='Hola, '+n.split(' ')[0];$('accName').textContent=n;dirty=true;flush()}
         else await au.signInWithEmailAndPassword(auth,m,pw);
         $('ePass').value='';$('gMsg').textContent=''}
       catch(err){msg(err)}finally{$('eGo').disabled=false}};
@@ -380,14 +391,14 @@ const nextOf=d=>{for(let w=0;w<W.length;w++)for(let i=0;i<6;i++)if(!d[key(w,i)])
     au.getRedirectResult(auth).catch(()=>{});
     au.onAuthStateChanged(auth,u=>{
       if(unsub){unsub();unsub=null}ref=null;dirty=false;me=u;
-      $('logout').hidden=!u;$('gate').hidden=!!u;$('admCard').hidden=true;$('admin').hidden=true;$('aLogin').hidden=!!u;$('accName').textContent=u?(u.displayName||pendingName||'Tu cuenta'):'Sin sesión';$('accMail').textContent=u?(u.email||''):'Inicia sesión para guardar tu avance en la nube.';
+      $('logout').hidden=!u;$('gate').hidden=!!u;$('admCard').hidden=true;$('admin').hidden=true;$('aLogin').hidden=!!u;$('accName').textContent=u?(u.displayName||pendingName||'Tu cuenta'):'Sin sesión';$('accMail').textContent=u?(u.email||'')+(u.emailVerified?'':' · correo sin verificar: revisa tu bandeja y abre el enlace que te enviamos'):'Inicia sesión para guardar tu avance en la nube.';
       if(!u){LK='planAgentes';S={done:{},notes:{}};$('who').textContent='';render();sync('Entra con Google para ver tu avance');return}
       LK='planAgentes:'+u.uid;
       const local=loadLocal(LK),anon=!local&&loadLocal('planAgentes');
       if(anon){try{localStorage.removeItem('planAgentes')}catch(e){}}
       S=local||anon||{done:{},notes:{}};sel=(nextP()||[W.length-1])[0];render();
       $('who').textContent='Hola, '+((u.displayName||pendingName||u.email||'').split(' ')[0]);
-      if(u.email&&ADM.includes(u.email.toLowerCase()))$('admCard').hidden=false;
+      if(u.email&&u.emailVerified&&ADM.includes(u.email.toLowerCase()))$('admCard').hidden=false;
       ref=fs.doc(db,'progreso',u.uid);sync('Sincronizando…');let first=true,migrate=!!anon;
       unsub=fs.onSnapshot(ref,s=>{
         if(dirty||saving)return;

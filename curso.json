@@ -1,0 +1,646 @@
+{
+ "version": "2026.12.1",
+ "actualizado": "2026-12-21",
+ "recursos": {
+  "docs": {
+   "nombre": "Docs de Claude",
+   "url": "https://docs.claude.com"
+  },
+  "aca": {
+   "nombre": "Anthropic Academy",
+   "url": "https://www.anthropic.com/learn"
+  },
+  "tut": {
+   "nombre": "Tutorial de prompts",
+   "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial"
+  },
+  "api": {
+   "nombre": "Building with the Claude API",
+   "url": "https://anthropic.skilljar.com/claude-with-the-anthropic-api"
+  },
+  "sk": {
+   "nombre": "Cursos en Skilljar",
+   "url": "https://anthropic.skilljar.com/"
+  },
+  "sub": {
+   "nombre": "Introduction to subagents",
+   "url": "https://anthropic.skilljar.com/introduction-to-subagents"
+  },
+  "bea": {
+   "nombre": "Building effective agents",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  "mars": {
+   "nombre": "Multi-agent research system",
+   "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+  },
+  "sdk": {
+   "nombre": "Guía del Agent SDK",
+   "url": "https://claude.com/blog/building-agents-with-the-claude-agent-sdk"
+  },
+  "ps": {
+   "nombre": "Curso en Pluralsight",
+   "url": "https://www.pluralsight.com/courses/building-claude-agent-sdk"
+  },
+  "kk": {
+   "nombre": "Laboratorio KodeKloud",
+   "url": "https://kodekloud.com/courses/learn-by-doing-building-ai-agents-with-claude-agent-sdk"
+  }
+ },
+ "fases": [
+  {
+   "id": "f1",
+   "nombre": "Fase 1 · Fundamentos",
+   "objetivo": "Escribir prompts claros y estructurados, la base de todo agente."
+  },
+  {
+   "id": "f2",
+   "nombre": "Fase 2 · Claude API",
+   "objetivo": "Dominar la API: conversaciones, evaluaciones, herramientas y RAG."
+  },
+  {
+   "id": "f3",
+   "nombre": "Fase 3 · MCP y Claude Code",
+   "objetivo": "Conectar Claude con tus sistemas y delegar trabajo en subagentes."
+  },
+  {
+   "id": "f4",
+   "nombre": "Fase 4 · Multiagente",
+   "objetivo": "Construir agentes con el Agent SDK y coordinarlos entre sí."
+  },
+  {
+   "id": "f5",
+   "nombre": "Fase 5 · Operación",
+   "objetivo": "Que tus sistemas sean confiables, baratos y seguros en producción."
+  },
+  {
+   "id": "f6",
+   "nombre": "Fase 6 · Proyecto final",
+   "objetivo": "Un sistema multiagente real, de punta a punta, listo para tu portafolio."
+  },
+  {
+   "id": "f7",
+   "nombre": "Certificación (opcional)",
+   "objetivo": "Prepararte para la Claude Certified Architect – Foundations."
+  }
+ ],
+ "semanas": [
+  {
+   "id": "sem1",
+   "fase": "f1",
+   "titulo": "Semana 1",
+   "meta": "Prompts claros y estructurados",
+   "sesiones": [
+    {
+     "id": "w1d1",
+     "dia": "Lun",
+     "tema": "Instalar Python y VS Code, crear la API key con límite de gasto e inscribirte en Anthropic Academy",
+     "recurso": "docs",
+     "proyecto": false
+    },
+    {
+     "id": "w1d2",
+     "dia": "Mar",
+     "tema": "AI Fluency: módulos 1 y 2",
+     "recurso": "aca",
+     "proyecto": false
+    },
+    {
+     "id": "w1d3",
+     "dia": "Mié",
+     "tema": "Terminar AI Fluency y obtener el certificado",
+     "recurso": "aca",
+     "proyecto": false
+    },
+    {
+     "id": "w1d4",
+     "dia": "Jue",
+     "tema": "Tutorial de prompts, capítulos 1–4: estructura, claridad y roles",
+     "recurso": "tut",
+     "proyecto": false
+    },
+    {
+     "id": "w1d5",
+     "dia": "Vie",
+     "tema": "Tutorial de prompts, capítulos 5–9: XML, ejemplos y razonamiento paso a paso",
+     "recurso": "tut",
+     "proyecto": false
+    },
+    {
+     "id": "w1d6",
+     "dia": "Sáb",
+     "tema": "Proyecto: 5 prompts para un caso de tu trabajo y comparar resultados",
+     "recurso": null,
+     "proyecto": true
+    }
+   ]
+  },
+  {
+   "id": "sem2",
+   "fase": "f2",
+   "titulo": "Semana 2",
+   "meta": "Conversaciones y evaluaciones",
+   "sesiones": [
+    {
+     "id": "w2d1",
+     "dia": "Lun",
+     "tema": "Introducción, modelos y acceso a la API; tu primera llamada",
+     "recurso": "api",
+     "proyecto": false
+    },
+    {
+     "id": "w2d2",
+     "dia": "Mar",
+     "tema": "Conversaciones de varios turnos y system prompts",
+     "recurso": "api",
+     "proyecto": false
+    },
+    {
+     "id": "w2d3",
+     "dia": "Mié",
+     "tema": "Temperatura, streaming y salida estructurada (JSON)",
+     "recurso": "api",
+     "proyecto": false
+    },
+    {
+     "id": "w2d4",
+     "dia": "Jue",
+     "tema": "Evaluación de prompts: flujo típico y datos de prueba",
+     "recurso": "api",
+     "proyecto": false
+    },
+    {
+     "id": "w2d5",
+     "dia": "Vie",
+     "tema": "Calificar resultados con código y con el modelo",
+     "recurso": "api",
+     "proyecto": false
+    },
+    {
+     "id": "w2d6",
+     "dia": "Sáb",
+     "tema": "Proyecto: chatbot de consola con system prompt y eval de 10 casos",
+     "recurso": null,
+     "proyecto": true
+    }
+   ]
+  },
+  {
+   "id": "sem3",
+   "fase": "f2",
+   "titulo": "Semana 3",
+   "meta": "Herramientas y conocimiento",
+   "sesiones": [
+    {
+     "id": "w3d1",
+     "dia": "Lun",
+     "tema": "Técnicas de prompt engineering del curso y su ejercicio",
+     "recurso": "api",
+     "proyecto": false
+    },
+    {
+     "id": "w3d2",
+     "dia": "Mar",
+     "tema": "Tool use: funciones, esquemas y manejo de bloques",
+     "recurso": "api",
+     "proyecto": false
+    },
+    {
+     "id": "w3d3",
+     "dia": "Mié",
+     "tema": "Tool use de varios turnos y herramientas integradas",
+     "recurso": "api",
+     "proyecto": false
+    },
+    {
+     "id": "w3d4",
+     "dia": "Jue",
+     "tema": "RAG: dividir documentos, embeddings y búsqueda híbrida",
+     "recurso": "api",
+     "proyecto": false
+    },
+    {
+     "id": "w3d5",
+     "dia": "Vie",
+     "tema": "Extended thinking, imágenes, PDFs, citas y prompt caching",
+     "recurso": "api",
+     "proyecto": false
+    },
+    {
+     "id": "w3d6",
+     "dia": "Sáb",
+     "tema": "Proyecto: asistente con 2 herramientas y RAG sobre tus documentos",
+     "recurso": null,
+     "proyecto": true
+    }
+   ]
+  },
+  {
+   "id": "sem4",
+   "fase": "f3",
+   "titulo": "Semana 4",
+   "meta": "Model Context Protocol",
+   "sesiones": [
+    {
+     "id": "w4d1",
+     "dia": "Lun",
+     "tema": "Introduction to MCP: clientes, servidores y conceptos",
+     "recurso": "sk",
+     "proyecto": false
+    },
+    {
+     "id": "w4d2",
+     "dia": "Mar",
+     "tema": "Crear un servidor MCP con herramientas",
+     "recurso": "sk",
+     "proyecto": false
+    },
+    {
+     "id": "w4d3",
+     "dia": "Mié",
+     "tema": "Resources y prompts en MCP",
+     "recurso": "sk",
+     "proyecto": false
+    },
+    {
+     "id": "w4d4",
+     "dia": "Jue",
+     "tema": "MCP Advanced Topics: sampling, notificaciones y transportes",
+     "recurso": "sk",
+     "proyecto": false
+    },
+    {
+     "id": "w4d5",
+     "dia": "Vie",
+     "tema": "Conectar tu servidor a Claude y depurarlo con MCP Inspector",
+     "recurso": "sk",
+     "proyecto": false
+    },
+    {
+     "id": "w4d6",
+     "dia": "Sáb",
+     "tema": "Proyecto: servidor MCP con datos de un negocio (inventario o clientes)",
+     "recurso": null,
+     "proyecto": true
+    }
+   ]
+  },
+  {
+   "id": "sem5",
+   "fase": "f3",
+   "titulo": "Semana 5",
+   "meta": "Claude Code y subagentes",
+   "sesiones": [
+    {
+     "id": "w5d1",
+     "dia": "Lun",
+     "tema": "Claude Code in Action: instalación, contexto y CLAUDE.md",
+     "recurso": "sk",
+     "proyecto": false
+    },
+    {
+     "id": "w5d2",
+     "dia": "Mar",
+     "tema": "Comandos, hooks e integración con MCP",
+     "recurso": "sk",
+     "proyecto": false
+    },
+    {
+     "id": "w5d3",
+     "dia": "Mié",
+     "tema": "Curso Introduction to subagents",
+     "recurso": "sub",
+     "proyecto": false
+    },
+    {
+     "id": "w5d4",
+     "dia": "Jue",
+     "tema": "Diseñar subagentes (rol, herramientas, contexto aislado) y crear 2",
+     "recurso": "sub",
+     "proyecto": false
+    },
+    {
+     "id": "w5d5",
+     "dia": "Vie",
+     "tema": "Curso Introduction to Agent Skills: qué son y cómo crearlas",
+     "recurso": "sk",
+     "proyecto": false
+    },
+    {
+     "id": "w5d6",
+     "dia": "Sáb",
+     "tema": "Proyecto: flujo con 2 subagentes (revisor y tester) sobre una app tuya",
+     "recurso": null,
+     "proyecto": true
+    }
+   ]
+  },
+  {
+   "id": "sem6",
+   "fase": "f4",
+   "titulo": "Semana 6",
+   "meta": "Un agente bien hecho",
+   "sesiones": [
+    {
+     "id": "w6d1",
+     "dia": "Lun",
+     "tema": "Leer Building effective agents: los 5 patrones de flujo",
+     "recurso": "bea",
+     "proyecto": false
+    },
+    {
+     "id": "w6d2",
+     "dia": "Mar",
+     "tema": "Agent SDK: instalación, ciclo del agente y primer agente",
+     "recurso": "sdk",
+     "proyecto": false
+    },
+    {
+     "id": "w6d3",
+     "dia": "Mié",
+     "tema": "Herramientas integradas, propias y MCP dentro del SDK",
+     "recurso": "sdk",
+     "proyecto": false
+    },
+    {
+     "id": "w6d4",
+     "dia": "Jue",
+     "tema": "Permisos, sesiones y hooks",
+     "recurso": "sdk",
+     "proyecto": false
+    },
+    {
+     "id": "w6d5",
+     "dia": "Vie",
+     "tema": "Manejo de contexto y memoria",
+     "recurso": "sdk",
+     "proyecto": false
+    },
+    {
+     "id": "w6d6",
+     "dia": "Sáb",
+     "tema": "Proyecto: un agente que resuelve una tarea de principio a fin",
+     "recurso": null,
+     "proyecto": true
+    }
+   ]
+  },
+  {
+   "id": "sem7",
+   "fase": "f4",
+   "titulo": "Semana 7",
+   "meta": "Varios agentes coordinados",
+   "sesiones": [
+    {
+     "id": "w7d1",
+     "dia": "Lun",
+     "tema": "Leer How we built our multi-agent research system",
+     "recurso": "mars",
+     "proyecto": false
+    },
+    {
+     "id": "w7d2",
+     "dia": "Mar",
+     "tema": "Subagentes en el SDK: especialistas y delegación",
+     "recurso": "sdk",
+     "proyecto": false
+    },
+    {
+     "id": "w7d3",
+     "dia": "Mié",
+     "tema": "Orquestador-trabajadores: dividir, paralelizar y combinar",
+     "recurso": "sdk",
+     "proyecto": false
+    },
+    {
+     "id": "w7d4",
+     "dia": "Jue",
+     "tema": "Traspasos entre agentes y sus límites",
+     "recurso": "sdk",
+     "proyecto": false
+    },
+    {
+     "id": "w7d5",
+     "dia": "Vie",
+     "tema": "Curso de Pluralsight o laboratorio de KodeKloud",
+     "recurso": "ps",
+     "proyecto": false
+    },
+    {
+     "id": "w7d6",
+     "dia": "Sáb",
+     "tema": "Proyecto: sistema de 3 agentes (orquestador + 2 especialistas)",
+     "recurso": null,
+     "proyecto": true
+    }
+   ]
+  },
+  {
+   "id": "sem8",
+   "fase": "f5",
+   "titulo": "Semana 8",
+   "meta": "Confiable, barato y seguro",
+   "sesiones": [
+    {
+     "id": "w8d1",
+     "dia": "Lun",
+     "tema": "Evals para agentes: casos, métricas y modelo como juez",
+     "recurso": "docs",
+     "proyecto": false
+    },
+    {
+     "id": "w8d2",
+     "dia": "Mar",
+     "tema": "Observabilidad: logs, trazas y depuración",
+     "recurso": "docs",
+     "proyecto": false
+    },
+    {
+     "id": "w8d3",
+     "dia": "Mié",
+     "tema": "Costos: modelo por agente, caching, límites y lotes",
+     "recurso": "docs",
+     "proyecto": false
+    },
+    {
+     "id": "w8d4",
+     "dia": "Jue",
+     "tema": "Seguridad: permisos mínimos, inyección de prompts y aprobación humana",
+     "recurso": "docs",
+     "proyecto": false
+    },
+    {
+     "id": "w8d5",
+     "dia": "Vie",
+     "tema": "Despliegue: errores, reintentos y Managed Agents",
+     "recurso": "docs",
+     "proyecto": false
+    },
+    {
+     "id": "w8d6",
+     "dia": "Sáb",
+     "tema": "Aplicar todo al sistema de la semana 7",
+     "recurso": null,
+     "proyecto": true
+    }
+   ]
+  },
+  {
+   "id": "sem9",
+   "fase": "f6",
+   "titulo": "Semana 9",
+   "meta": "Diseño y construcción",
+   "sesiones": [
+    {
+     "id": "w9d1",
+     "dia": "Lun",
+     "tema": "Definir alcance, riesgos y criterios de éxito",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w9d2",
+     "dia": "Mar",
+     "tema": "Diseñar la arquitectura: agentes, herramientas y traspasos",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w9d3",
+     "dia": "Mié",
+     "tema": "Construir el orquestador",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w9d4",
+     "dia": "Jue",
+     "tema": "Construir el primer agente especialista",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w9d5",
+     "dia": "Vie",
+     "tema": "Construir el segundo agente especialista",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w9d6",
+     "dia": "Sáb",
+     "tema": "Integrar todo y hacer una prueba completa",
+     "recurso": null,
+     "proyecto": true
+    }
+   ]
+  },
+  {
+   "id": "sem10",
+   "fase": "f6",
+   "titulo": "Semana 10",
+   "meta": "Calidad y cierre",
+   "sesiones": [
+    {
+     "id": "w10d1",
+     "dia": "Lun",
+     "tema": "Escribir la suite de evals",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w10d2",
+     "dia": "Mar",
+     "tema": "Corregir las fallas que encontraron los evals",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w10d3",
+     "dia": "Mié",
+     "tema": "Optimizar costos y revisar la seguridad",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w10d4",
+     "dia": "Jue",
+     "tema": "Documentar arquitectura y operación",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w10d5",
+     "dia": "Vie",
+     "tema": "Grabar una demo para tu portafolio",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w10d6",
+     "dia": "Sáb",
+     "tema": "Retrospectiva y siguiente proyecto",
+     "recurso": null,
+     "proyecto": true
+    }
+   ]
+  },
+  {
+   "id": "sem11",
+   "fase": "f7",
+   "titulo": "Certificación",
+   "meta": "Preparación para la CCA-F",
+   "sesiones": [
+    {
+     "id": "w11d1",
+     "dia": "Lun",
+     "tema": "Leer la guía oficial del examen y sus dominios",
+     "recurso": "sk",
+     "proyecto": false
+    },
+    {
+     "id": "w11d2",
+     "dia": "Mar",
+     "tema": "Repasar tu bitácora en los dominios con más peso",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w11d3",
+     "dia": "Mié",
+     "tema": "Primer examen de práctica, sin ayuda",
+     "recurso": "sk",
+     "proyecto": false
+    },
+    {
+     "id": "w11d4",
+     "dia": "Jue",
+     "tema": "Estudiar los temas que fallaste",
+     "recurso": null,
+     "proyecto": false
+    },
+    {
+     "id": "w11d5",
+     "dia": "Vie",
+     "tema": "Segundo examen de práctica",
+     "recurso": "sk",
+     "proyecto": false
+    },
+    {
+     "id": "w11d6",
+     "dia": "Sáb",
+     "tema": "Revisar el acceso por el Claude Partner Network",
+     "recurso": "sk",
+     "proyecto": true
+    }
+   ]
+  }
+ ],
+ "novedades": [
+  {
+   "fecha": "2026-12-21",
+   "version": "2026.12.1",
+   "texto": "Primera versión del curso: 10 semanas más preparación para la certificación CCA-F."
+  }
+ ]
+}

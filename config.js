@@ -9,4 +9,4 @@ window.FIREBASE_CONFIG = {
 };
 
 // Correos de quienes pueden ver el avance de todos los alumnos (botón "Ver alumnos").
-window.ADMIN_EMAILS = ["manolodavalos@gmail.com"];
+window.ADMIN_EMAILS = ["manolodavalos@gmail.com", "manolodavalos@hotmail.com"];
