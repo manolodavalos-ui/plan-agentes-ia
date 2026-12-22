@@ -317,7 +317,7 @@ $('play').onclick=play;
 $('skip').onclick=()=>{if(T.i<B.length-1){T.i++;T.left=B[T.i][1]*60;T.end=Date.now()+T.left*1000;drawT()}};
 $('reset').onclick=()=>{clearInterval(T.iv);T={i:0,left:600,run:false,end:0,iv:0};drawT()};
 $('tGo').onclick=()=>{$('timer').scrollIntoView({behavior:'smooth'});if(!T.run)play()};
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.7.1';
 const wDone=w=>W[w].d.filter((_,i)=>S.done[key(w,i)]).length;
 function avance(){
   const n=doneN(S.done),pc=n/TOTAL,np=nextP();
@@ -389,7 +389,7 @@ function openLesson(id){const p=findSes(id);if(!p)return;const [w,i]=p,it=W[w].d
   getMat(it[5]).then(m=>{if(!curL||curL.id!==id)return;
     const v=typeof m.video==='string'&&/^media\/[\w-]+\.mp4$/.test(m.video)?m.video:'';
     let h='<h2 class="lt">'+esc(m.titulo||it[0])+'</h2><p class="mut">'+esc(it[0])+'</p>';
-    if(v)h+='<section class="ls"><h3>Video</h3><video controls playsinline preload="metadata" src="'+v+'"></video></section>';
+    if(v)h+='<section class="ls"><h3>Video</h3><video controls playsinline preload="none" poster="'+v.replace(/\.mp4$/,'.jpg')+'" src="'+v+'"></video></section>';
     if(Array.isArray(m.leccion))h+='<section class="ls"><h3>Lección</h3>'+m.leccion.map(t=>'<p>'+esc(t)+'</p>').join('')+'</section>';
     h+=diagHTML(m.diagrama);
     if(Array.isArray(m.pasos))h+='<section class="ls"><h3>Pasos</h3><ol class="ps">'+m.pasos.map(t=>'<li><code>'+esc(t)+'</code></li>').join('')+'</ol></section>';
