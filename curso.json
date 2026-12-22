@@ -1,5 +1,5 @@
 {
- "version": "2026.12.3",
+ "version": "2026.12.4",
  "actualizado": "2026-12-22",
  "recursos": {
   "docs": {
@@ -427,6 +427,14 @@
      "proyecto": false
     },
     {
+     "id": "n2026-12-multiia",
+     "dia": "Extra",
+     "tema": "Práctica: conectar Claude y Gemini en un mismo flujo (orquestador, revisión cruzada y claves seguras)",
+     "recurso": "docs",
+     "proyecto": false,
+     "material": "contenido/n2026-12-multiia.json"
+    },
+    {
      "id": "w7d5",
      "dia": "Vie",
      "tema": "Curso de Pluralsight o laboratorio de KodeKloud",
@@ -644,6 +652,11 @@
   }
  ],
  "novedades": [
+  {
+   "fecha": "2026-12-22",
+   "version": "2026.12.4",
+   "texto": "Nueva práctica en la semana 7: conectar Claude y Gemini en un mismo flujo, de forma segura y sin costos extra."
+  },
   {
    "fecha": "2026-12-22",
    "version": "2026.12.3",
