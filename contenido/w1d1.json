@@ -97,5 +97,14 @@
    "titulo": "Resumen visual del lunes",
    "vertical": true
   }
+ ],
+ "narracion": [
+  "Hola, bienvenido a la primera sesión del curso. Hoy vamos a preparar tu entorno de trabajo: la base para todo lo que viene.",
+  "Hoy dejas listas cuatro cosas: Python, Visual Studio Code, una clave de la API de Claude con límite de gasto, y tu cuenta en Anthropic Academy.",
+  "La clave de la API es como una contraseña que identifica a tus programas ante Claude. Se crea en la consola de Claude y solo se muestra una vez. Guárdala en un lugar seguro, y nunca la pegues en tu código ni la subas a GitHub.",
+  "El límite de gasto evita sorpresas. La API cobra por tokens, que son fragmentos de texto. Por ejemplo, Claude Sonnet cinco punto seis cuesta dos dólares por millón de tokens de entrada, y diez por millón de salida. Un ejercicio típico del curso cuesta menos de un centavo.",
+  "La forma segura de usar la clave es guardarla en una variable de entorno, como ves en pantalla. El SDK de Python la lee de ahí automáticamente, sin que la escribas en tu código.",
+  "Así viaja una petición: tu script en Visual Studio Code usa el SDK de Python, que lee tu clave de la variable de entorno, llama a la API de Claude, y la respuesta aparece en tu terminal.",
+  "Ahora te toca a ti. Haz el quiz y el ejercicio práctico en la app. ¡Nos vemos en la siguiente sesión!"
  ]
 }

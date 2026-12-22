@@ -1,4 +1,5 @@
 import json,subprocess,os,textwrap,sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image,ImageDraw,ImageFont
 W,H=1280,720;BG=(11,31,75);AC=(224,17,95);WH=(255,255,255);MU=(185,196,228);PANEL=(22,44,98)
 FB='/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf';FR='/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
@@ -74,24 +75,32 @@ def build(c,outdir):
     for i,p in enumerate(c['leccion']):slides.append(('x','Idea '+str(i+1),p))
     if c.get('diagrama'):slides.append(('d',c['diagrama']))
     slides.append(('t','Ahora te toca','Haz el quiz y el ejercicio práctico en la app.'))
-    total=len(slides);files=[]
+    total=len(slides);files=[];nar=c.get('narracion')
+    if nar and len(nar)!=total:raise SystemExit(f"{sid}: narracion tiene {len(nar)} textos y hay {total} diapositivas")
     for i,s in enumerate(slides):
-        out=f'{tmp}/s{i:02d}.png'
+        out=f'{tmp}/s{i:02d}.png';wav=None
         if s[0]=='t':slide_title(tag,s[1],s[2],i+1,total,out);dur=4.5
         elif s[0]=='x':slide_text(tag,s[1],s[2],i+1,total,out);dur=max(6,min(14,len(s[2].split())/2.6))
         else:slide_diag(tag,s[1],i+1,total,out);dur=4+len(s[1]['nodos'])*1.4
-        files.append((out,dur))
+        if nar:
+            from tts import sintetiza
+            wav=sintetiza(nar[i],f'{tmp}/a{i:02d}.wav')
+            ad=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',wav],capture_output=True,text=True).stdout)
+            dur=round(ad+1.1,2)
+        files.append((out,dur,wav))
     segs=[]
-    for i,(png,dur) in enumerate(files):
-        seg=f'{tmp}/seg{i:02d}.mp4'
-        fl=(f"[0:v]fade=in:0:9,fade=out:st={dur-0.4}:d=0.4[bg];"
-            f"color=c=0xE0115F:s=1280x10:d={dur}[bar];[bg][bar]overlay=x='-W+W*t/{dur}':y=H-10:shortest=1,format=yuv420p")
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-loop','1','-framerate','24','-t',str(dur),'-i',png,'-filter_complex',fl,'-c:v','libx264','-preset','veryfast','-crf','30','-r','24',seg],check=True)
-        segs.append(seg)
+    for i,(png,dur,wav) in enumerate(files):
+        seg=f'{tmp}/seg{i:02d}.mp4';part=seg[:-4]+'.part.mp4'
+        fl=(f"[0:v]format=yuv420p,loop=-1:1,trim=duration={dur},fade=in:0:9,fade=out:st={dur-0.4}:d=0.4[bg];"
+            f"color=c=0xE0115F:s=1280x10:d={dur}:r=24[bar];[bg][bar]overlay=x='-W+W*t/{dur}':y=H-10:shortest=1,format=yuv420p[v]")
+        if wav:ain=['-i',wav];fa=f";[1:a]adelay=500|500,apad,atrim=duration={dur},aresample=48000,aformat=channel_layouts=stereo[a]"
+        else:ain=['-f','lavfi','-i','anullsrc=r=48000:cl=stereo'];fa=f";[1:a]atrim=duration={dur}[a]"
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate','24','-i',png,*ain,'-filter_complex',fl+fa,'-map','[v]','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','30','-r','24','-c:a','aac','-b:a','96k','-t',str(dur),part],check=True)
+        os.replace(part,seg);segs.append(seg)
     lst=f'{tmp}/list.txt';open(lst,'w').write(''.join(f"file '{s}'\n" for s in segs))
     out=f'{outdir}/{sid}.mp4'
     subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',lst,'-c','copy','-movflags','+faststart',out],check=True)
-    return out,sum(d for _,d in files)
+    return out,sum(f[1] for f in files)
 if __name__=='__main__':
     outdir=sys.argv[1]
     for p in sys.argv[2:]:
