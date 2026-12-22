@@ -84,6 +84,11 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 textarea{width:100%;min-height:84px;margin-top:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:16px;resize:vertical}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;color:var(--mut);font-size:14px}
 .foot button{background:var(--ink);color:var(--bg)}
+#admin{margin-top:40px}.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}.tbl th{font-size:13px;color:var(--mut);font-weight:600}.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+#gate{position:fixed;inset:0;z-index:20;background:var(--band);color:#fff;display:grid;place-items:center;padding:24px}#gate[hidden]{display:none}
+.gcard{max-width:440px}.gcard h2{font-size:clamp(30px,7vw,42px);line-height:1.05;margin:0 0 14px}.gcard p{color:#c9d2ec;margin:0 0 22px}#gMsg{margin-top:14px;color:#ffb3cd}
 @media(max-width:760px){.hero .in{grid-template-columns:1fr}.timer .in{grid-template-columns:1fr;gap:14px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -92,7 +97,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;border:1.5px solid var(--line
 <header class="band hero"><div class="in">
   <div>
     <h1>Plan de agentes IA con Claude</h1>
-    <p class="sub">10 semanas + certificación · 2 horas diarias</p>
+    <p class="sub"><span id="who"></span> 10 semanas + certificación · 2 horas diarias</p>
     <div class="big"><span id="pct">0</span><small>%</small></div>
     <div class="bar"><i id="pbar"></i></div>
     <p class="count" id="count">0 de 66 sesiones</p>
@@ -120,9 +125,14 @@ textarea{width:100%;min-height:84px;margin-top:8px;border:1.5px solid var(--line
   <div class="chips" id="chips" aria-label="Semanas"></div>
   <div class="whead"><div><h3 id="wTitle"></h3><p id="wGoal"></p></div><div class="nav"><button id="prev" aria-label="Semana anterior">‹</button><button id="next" aria-label="Semana siguiente">›</button></div></div>
   <ol id="days"></ol>
+  <section id="admin" hidden>
+    <div class="whead"><div><h3>Alumnos</h3><p id="admCount"></p></div><button class="ghost" style="color:var(--ink)" onclick="document.getElementById('admin').hidden=true">Cerrar</button></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Alumno</th><th>Correo</th><th class="num">Avance</th><th>Va en</th><th>Última actividad</th></tr></thead><tbody id="admBody"></tbody></table></div>
+  </section>
 </div></main>
+<div id="gate" hidden><div class="gcard"><h2>Plan de agentes IA con Claude</h2><p>Entra con tu cuenta de Google para guardar tu avance y retomarlo en cualquier dispositivo. Cada persona tiene su propio progreso y sus notas.</p><button class="pri" id="gLogin">Entrar con Google</button><p id="gMsg" role="alert"></p></div></div>
 
-<footer class="band" style="padding-top:0"><div class="in foot"><span id="sync">Cargando tu avance…</span><span class="acct"><button id="inst" hidden>Instalar app</button><button id="login" hidden>Entrar con Google para sincronizar</button><button id="logout" hidden class="ghost" style="color:var(--ink)">Salir</button></span></div></footer>
+<footer class="band" style="padding-top:0"><div class="in foot"><span id="sync">Cargando tu avance…</span><span class="acct"><button id="inst" hidden>Instalar app</button><button id="admBtn" hidden>Ver alumnos</button><button id="logout" hidden class="ghost" style="color:var(--ink)">Salir</button></span></div></footer>
 
 <script src="config.js"></script>
 <script>
@@ -179,15 +189,17 @@ function week(){
 }
 function render(){hero();chips();week()}
 
-let ref=null,FB=null,saving=false,dirty=false,st=0;
+let ref=null,FB=null,saving=false,dirty=false,st=0,LK='planAgentes',me=null;
 const sync=t=>{$('sync').textContent=t};
-const saveLocal=()=>{try{localStorage.setItem('planAgentes',JSON.stringify(S))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
+const loadLocal=k=>{try{const l=JSON.parse(localStorage.getItem(k)||'null');return l&&l.done?{done:l.done,notes:l.notes||{}}:null}catch(e){return null}};
+const doneN=d=>Object.keys(d).filter(k=>/^w\d+d\d$/.test(k)).length;
 function changed(){saveLocal();if(!ref)return;dirty=true;clearTimeout(st);st=setTimeout(flush,700)}
 async function flush(){
   if(!ref||saving)return;saving=true;sync('Guardando…');
-  while(dirty){dirty=false;const body={done:{...S.done},notes:{...S.notes},updated:new Date().toISOString()};
-    try{await FB.setDoc(ref,body)}catch(e){sync('Sin conexión: se guardó en el teléfono y se sincroniza al volver la red');saving=false;return}}
-  saving=false;sync('Avance sincronizado entre tus dispositivos');
+  while(dirty){dirty=false;const body={done:{...S.done},notes:{...S.notes},avance:doneN(S.done),nombre:(me&&me.displayName)||'',email:(me&&me.email)||'',updated:new Date().toISOString()};
+    try{await FB.setDoc(ref,body)}catch(e){sync('Sin conexión: se guardó en el dispositivo y se sincroniza al volver la red');saving=false;return}}
+  saving=false;sync('Avance guardado en tu cuenta');
 }
 function toggle(k){if(S.done[k])delete S.done[k];else S.done[k]=today();render();changed()}
 
@@ -215,34 +227,54 @@ $('tGo').onclick=()=>{$('timer').scrollIntoView({behavior:'smooth'});if(!T.run)p
 render();drawT();
 
 const clean=d=>{const dn={},nt={};for(const[k,v]of Object.entries(d.done||{}))if(/^w\d+d\d$/.test(k)&&typeof v==='string')dn[k]=v;for(const[k,v]of Object.entries(d.notes||{}))if(/^w\d+d\d$/.test(k)&&typeof v==='string')nt[k]=v;return{done:dn,notes:nt}};
+const nextOf=d=>{for(let w=0;w<W.length;w++)for(let i=0;i<6;i++)if(!d[key(w,i)])return'Semana '+(w+1)+' · '+DN[i];return'Terminado'};
 (async()=>{
   const cfg=window.FIREBASE_CONFIG;
   if(!cfg||!cfg.apiKey){sync('Tu avance se guarda en este dispositivo');return}
+  $('gate').hidden=false;
   try{
     const V='https://www.gstatic.com/firebasejs/10.12.2/';
     const [app,au,fs]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
     const fa=app.initializeApp(cfg),auth=au.getAuth(fa),db=fs.initializeFirestore(fa,{localCache:fs.persistentLocalCache()});
     FB={setDoc:fs.setDoc};let unsub=null;
-    const prov=new au.GoogleAuthProvider();
-    $('login').onclick=async()=>{try{await au.signInWithPopup(auth,prov)}catch(e){if(e&&/popup/.test(e.code||''))au.signInWithRedirect(auth,prov);else sync('No se pudo entrar: '+(e.code||'error'))}};
+    const ADM=(window.ADMIN_EMAILS||[]).map(x=>String(x).toLowerCase());
+    const prov=new au.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
+    const login=async()=>{$('gMsg').textContent='';try{await au.signInWithPopup(auth,prov)}catch(e){if(e&&/popup/.test(e.code||''))au.signInWithRedirect(auth,prov);else $('gMsg').textContent='No se pudo entrar ('+(e.code||'error')+'). Intenta de nuevo.'}};
+    $('gLogin').onclick=login;
     $('logout').onclick=()=>au.signOut(auth);
     au.getRedirectResult(auth).catch(()=>{});
     au.onAuthStateChanged(auth,u=>{
-      if(unsub){unsub();unsub=null}ref=null;
-      $('login').hidden=!!u;$('logout').hidden=!u;
-      if(!u){sync('Tu avance se guarda en este dispositivo. Entra con Google para sincronizarlo');return}
-      ref=fs.doc(db,'progreso',u.uid);sync('Sincronizando como '+(u.email||'tu cuenta')+'…');
+      if(unsub){unsub();unsub=null}ref=null;dirty=false;me=u;
+      $('logout').hidden=!u;$('gate').hidden=!!u;$('admBtn').hidden=true;$('admin').hidden=true;
+      if(!u){LK='planAgentes';S={done:{},notes:{}};$('who').textContent='';render();sync('Entra con Google para ver tu avance');return}
+      LK='planAgentes:'+u.uid;
+      const local=loadLocal(LK),anon=!local&&loadLocal('planAgentes');
+      if(anon){try{localStorage.removeItem('planAgentes')}catch(e){}}
+      S=local||anon||{done:{},notes:{}};sel=(nextP()||[W.length-1])[0];render();
+      $('who').textContent='Hola, '+((u.displayName||u.email||'').split(' ')[0]);
+      if(u.email&&ADM.includes(u.email.toLowerCase()))$('admBtn').hidden=false;
+      ref=fs.doc(db,'progreso',u.uid);sync('Sincronizando…');let first=true,migrate=!!anon;
       unsub=fs.onSnapshot(ref,s=>{
         if(dirty||saving)return;
-        if(s.exists()){const first=!Object.keys(S.done).length;const c=clean(s.data()||{});
-          // une lo local con lo de la nube la primera vez
-          if(first){S=c;sel=(nextP()||[W.length-1])[0]}else{S={done:{...S.done,...c.done},notes:{...S.notes,...c.notes}};if(JSON.stringify(S)!==JSON.stringify(c)){dirty=true;flush()}}
-          render();saveLocal();
-          if(!s.metadata.hasPendingWrites)sync('Avance sincronizado como '+(u.email||'tu cuenta'))}
-        else if(!s.metadata.fromCache){dirty=true;flush()}
-      },e=>sync('No se pudo leer la nube ('+(e.code||'error')+'); tu avance queda en el teléfono'));
+        const c=s.exists()?clean(s.data()||{}):{done:{},notes:{}};
+        if(!s.exists()&&s.metadata.fromCache)return;
+        if(first&&migrate){S={done:{...S.done,...c.done},notes:{...S.notes,...c.notes}};migrate=false;dirty=true;flush()}
+        else S=c;
+        if(first){sel=(nextP()||[W.length-1])[0];first=false}
+        render();saveLocal();
+        if(!s.metadata.hasPendingWrites&&!s.metadata.fromCache)sync('Avance guardado en tu cuenta ('+(u.email||'')+')');
+        if(!s.exists()&&!s.metadata.fromCache){dirty=true;flush()}
+      },e=>sync('No se pudo leer la nube ('+(e.code||'error')+'); tu avance queda en este dispositivo'));
     });
-  }catch(e){sync('Tu avance se guarda en este dispositivo')}
+    $('admBtn').onclick=async()=>{
+      const sec=$('admin');sec.hidden=false;$('admBody').innerHTML='<tr><td colspan="5">Cargando…</td></tr>';sec.scrollIntoView({behavior:'smooth'});
+      try{const q=await fs.getDocs(fs.collection(db,'progreso'));
+        const rows=q.docs.map(d=>{const x=d.data()||{},dn=clean(x).done;return{n:String(x.nombre||'Sin nombre'),e:String(x.email||''),a:doneN(dn),w:nextOf(dn),u:String(x.updated||'')}}).sort((a,b)=>b.a-a.a);
+        $('admCount').textContent=rows.length+(rows.length===1?' alumno':' alumnos');
+        $('admBody').innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(r.n)+'</td><td>'+esc(r.e)+'</td><td class="num">'+Math.round(r.a/TOTAL*100)+'%</td><td>'+esc(r.w)+'</td><td>'+esc(r.u?fmt(r.u.slice(0,10)):'')+'</td></tr>').join(''):'<tr><td colspan="5">Aún no hay alumnos registrados.</td></tr>';
+      }catch(e){$('admBody').innerHTML='<tr><td colspan="5">No tienes permiso para ver a los alumnos. Revisa las reglas de Firestore.</td></tr>'}
+    };
+  }catch(e){$('gate').hidden=true;sync('No se pudo conectar; tu avance se guarda en este dispositivo')}
 })();
 let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').hidden=false});
 $('inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('inst').hidden=true};
