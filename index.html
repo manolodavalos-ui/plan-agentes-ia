@@ -288,7 +288,7 @@ $('play').onclick=play;
 $('skip').onclick=()=>{if(T.i<B.length-1){T.i++;T.left=B[T.i][1]*60;T.end=Date.now()+T.left*1000;drawT()}};
 $('reset').onclick=()=>{clearInterval(T.iv);T={i:0,left:600,run:false,end:0,iv:0};drawT()};
 $('tGo').onclick=()=>{$('timer').scrollIntoView({behavior:'smooth'});if(!T.run)play()};
-const APP_VERSION='1.3.0';
+const APP_VERSION='1.4.0';
 const OBJ={'Fase 1 · Fundamentos':'Escribir prompts claros y estructurados, la base de todo agente.','Fase 2 · Claude API':'Dominar la API: conversaciones, evaluaciones, herramientas y RAG.','Fase 3 · MCP y Claude Code':'Conectar Claude con tus sistemas y delegar trabajo en subagentes.','Fase 4 · Multiagente':'Construir agentes con el Agent SDK y coordinarlos entre sí.','Fase 5 · Operación':'Que tus sistemas sean confiables, baratos y seguros en producción.','Fase 6 · Proyecto final':'Un sistema multiagente real, de punta a punta, listo para tu portafolio.','Certificación (opcional)':'Prepararte para la Claude Certified Architect – Foundations.'};
 const PH=[...new Set(W.map(w=>w.p))].map(p=>({p,o:OBJ[p]||'',w:W.map((x,i)=>x.p===p?i:-1).filter(i=>i>=0)}));
 const wDone=w=>W[w].d.filter((_,i)=>S.done[key(w,i)]).length;
