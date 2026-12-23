@@ -1,5 +1,5 @@
 {
- "version": "2026.12.7",
+ "version": "2026.12.8",
  "actualizado": "2026-12-22",
  "recursos": {
   "docs": {
@@ -652,6 +652,11 @@
   }
  ],
  "novedades": [
+  {
+   "fecha": "2026-12-23",
+   "version": "2026.12.8",
+   "texto": "Actualizamos el código de los ejercicios de la semana 1 y de la práctica con Gemini para los modelos nuevos de Claude. Si ya copiaste uno, vuelve a copiarlo."
+  },
   {
    "fecha": "2026-12-22",
    "version": "2026.12.7",

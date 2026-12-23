@@ -20,7 +20,7 @@
  "codigo": {
   "titulo": "Verifica tu instalación (guárdalo como prueba.py)",
   "lenguaje": "python",
-  "texto": "import os, sys\nimport anthropic\n\nprint(\"Python:\", sys.version.split()[0])\nprint(\"SDK anthropic:\", anthropic.__version__)\nprint(\"API key configurada:\", \"sí\" if os.environ.get(\"ANTHROPIC_API_KEY\") else \"no\")\n\nclient = anthropic.Anthropic()  # lee la key de la variable de entorno\nmsg = client.messages.create(\n    model=\"claude-sonnet-5-6\",\n    max_tokens=100,\n    messages=[{\"role\": \"user\", \"content\": \"Saluda en una línea a un nuevo estudiante de agentes de IA.\"}],\n)\nprint(msg.content[0].text)"
+  "texto": "import os, sys\nimport anthropic\n\nprint(\"Python:\", sys.version.split()[0])\nprint(\"SDK anthropic:\", anthropic.__version__)\nprint(\"API key configurada:\", \"sí\" if os.environ.get(\"ANTHROPIC_API_KEY\") else \"no\")\n\nclient = anthropic.Anthropic()  # lee la key de la variable de entorno\nmsg = client.messages.create(\n    model=\"claude-sonnet-5-6\",\n    max_tokens=2000,\n    messages=[{\"role\": \"user\", \"content\": \"Saluda en una línea a un nuevo estudiante de agentes de IA.\"}],\n)\n# Claude puede pensar antes de responder: toma solo los bloques de texto\nprint(\"\".join(b.text for b in msg.content if b.type == \"text\"))"
  },
  "pasos": [
   "En PowerShell: setx ANTHROPIC_API_KEY \"tu-key\" y abre una terminal nueva",
@@ -89,7 +89,7 @@
   ]
  },
  "id": "w1d1",
- "actualizado": "2026-12-22",
+ "actualizado": "2026-12-23",
  "video": "media/w1d1.mp4",
  "extras": [
   {

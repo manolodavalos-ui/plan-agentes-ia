@@ -19,7 +19,7 @@
  "codigo": {
   "titulo": "Compara varias versiones de un prompt",
   "lenguaje": "python",
-  "texto": "import anthropic\nclient = anthropic.Anthropic()\n\nversiones = {\n    \"v1 simple\": \"Describe este producto: aceite 1 L\",\n    \"v2 con rol\": \"Eres redactor de una tienda. Describe: aceite 1 L\",\n    # agrega v3, v4 y v5 con XML, ejemplos y formato\n}\n\nfor nombre, prompt in versiones.items():\n    r = client.messages.create(model=\"claude-sonnet-5-6\", max_tokens=200,\n        messages=[{\"role\": \"user\", \"content\": prompt}])\n    print(f\"--- {nombre} ---\\n{r.content[0].text}\\n\")"
+  "texto": "import anthropic\nclient = anthropic.Anthropic()\n\nversiones = {\n    \"v1 simple\": \"Describe este producto: aceite 1 L\",\n    \"v2 con rol\": \"Eres redactor de una tienda. Describe: aceite 1 L\",\n    # agrega v3, v4 y v5 con XML, ejemplos y formato\n}\n\nfor nombre, prompt in versiones.items():\n    r = client.messages.create(model=\"claude-sonnet-5-6\", max_tokens=2000,\n        messages=[{\"role\": \"user\", \"content\": prompt}])\n    texto = \"\".join(b.text for b in r.content if b.type == \"text\")\n    print(f\"--- {nombre} ---\\n{texto}\\n\")"
  },
  "quiz": [
   {
@@ -64,7 +64,7 @@
   ]
  },
  "id": "w1d6",
- "actualizado": "2026-12-22",
+ "actualizado": "2026-12-23",
  "video": "media/w1d6.mp4",
  "narracion": [
   "Llegó el sábado de proyecto. Hoy escribes cinco prompts para un caso real de tu trabajo y comparas los resultados.",

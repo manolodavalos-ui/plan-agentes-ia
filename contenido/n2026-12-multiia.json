@@ -1,6 +1,6 @@
 {
  "id": "n2026-12-multiia",
- "actualizado": "2026-12-22",
+ "actualizado": "2026-12-23",
  "titulo": "Práctica: Claude y Gemini trabajando juntos",
  "leccion": [
   "En un sistema multiagente no todos los agentes tienen que usar el mismo modelo. Puedes combinar IAs de distintas empresas según su fortaleza o su costo: una investiga, otra redacta y otra revisa.",
@@ -9,8 +9,22 @@
   "Costo: Gemini en su nivel gratuito no cobra, pero tiene límites de uso y Google puede usar lo que envíes para mejorar sus productos; no le mandes datos privados. Claude cobra por uso: esta práctica completa cuesta centavos de dólar.",
   "Los nombres de modelo cambian con frecuencia. Si alguno da error de modelo no encontrado, revisa la lista vigente en la documentación de cada empresa."
  ],
- "diagrama": {"titulo": "Tres pasos, dos IAs", "tipo": "flujo", "nodos": ["Tu script (orquestador)", "Gemini investiga datos", "Claude redacta con esos datos", "Gemini revisa el texto", "Resultado final"]},
- "codigo": {"titulo": "Guárdalo como dos_ias.py", "lenguaje": "python", "texto": "import anthropic\nfrom google import genai\n\nclaude = anthropic.Anthropic()   # lee ANTHROPIC_API_KEY\ngemini = genai.Client()          # lee GEMINI_API_KEY\n\nMODELO_CLAUDE = \"claude-sonnet-5-6\"\nMODELO_GEMINI = \"gemini-3.8-flash\"\n\n\ndef gemini_pide(texto):\n    r = gemini.models.generate_content(model=MODELO_GEMINI, contents=texto)\n    return r.text\n\n\ndef claude_pide(sistema, texto):\n    m = claude.messages.create(\n        model=MODELO_CLAUDE,\n        max_tokens=800,\n        system=sistema,\n        messages=[{\"role\": \"user\", \"content\": texto}],\n    )\n    return m.content[0].text\n\n\ntema = input(\"Tema: \")\n\n# 1) Gemini investiga\ndatos = gemini_pide(f\"Da 5 datos clave y verificables sobre: {tema}. Una línea por dato.\")\nprint(\"\\n--- Datos (Gemini) ---\\n\" + datos)\n\n# 2) Claude redacta usando solo esos datos\ntexto = claude_pide(\n    \"Eres un redactor claro. Usa solo los datos que te dan.\",\n    f\"<datos>\\n{datos}\\n</datos>\\nEscribe un párrafo de 120 palabras para principiantes.\",\n)\nprint(\"\\n--- Texto (Claude) ---\\n\" + texto)\n\n# 3) Gemini revisa el trabajo de Claude\nrevision = gemini_pide(\n    f\"Compara el texto con los datos. Señala cualquier afirmación que no esté en los datos.\\n\"\n    f\"DATOS:\\n{datos}\\n\\nTEXTO:\\n{texto}\"\n)\nprint(\"\\n--- Revisión (Gemini) ---\\n\" + revision)\n"},
+ "diagrama": {
+  "titulo": "Tres pasos, dos IAs",
+  "tipo": "flujo",
+  "nodos": [
+   "Tu script (orquestador)",
+   "Gemini investiga datos",
+   "Claude redacta con esos datos",
+   "Gemini revisa el texto",
+   "Resultado final"
+  ]
+ },
+ "codigo": {
+  "titulo": "Guárdalo como dos_ias.py",
+  "lenguaje": "python",
+  "texto": "import anthropic\nfrom google import genai\n\nclaude = anthropic.Anthropic()   # lee ANTHROPIC_API_KEY\ngemini = genai.Client()          # lee GEMINI_API_KEY\n\nMODELO_CLAUDE = \"claude-sonnet-5-6\"\nMODELO_GEMINI = \"gemini-3.8-flash\"\n\n\ndef gemini_pide(texto):\n    r = gemini.models.generate_content(model=MODELO_GEMINI, contents=texto)\n    return r.text\n\n\ndef claude_pide(sistema, texto):\n    m = claude.messages.create(\n        model=MODELO_CLAUDE,\n        max_tokens=3000,\n        system=sistema,\n        messages=[{\"role\": \"user\", \"content\": texto}],\n    )\n    return \"\".join(b.text for b in m.content if b.type == \"text\")\n\n\ntema = input(\"Tema: \")\n\n# 1) Gemini investiga\ndatos = gemini_pide(f\"Da 5 datos clave y verificables sobre: {tema}. Una línea por dato.\")\nprint(\"\\n--- Datos (Gemini) ---\\n\" + datos)\n\n# 2) Claude redacta usando solo esos datos\ntexto = claude_pide(\n    \"Eres un redactor claro. Usa solo los datos que te dan.\",\n    f\"<datos>\\n{datos}\\n</datos>\\nEscribe un párrafo de 120 palabras para principiantes.\",\n)\nprint(\"\\n--- Texto (Claude) ---\\n\" + texto)\n\n# 3) Gemini revisa el trabajo de Claude\nrevision = gemini_pide(\n    f\"Compara el texto con los datos. Señala cualquier afirmación que no esté en los datos.\\n\"\n    f\"DATOS:\\n{datos}\\n\\nTEXTO:\\n{texto}\"\n)\nprint(\"\\n--- Revisión (Gemini) ---\\n\" + revision)\n"
+ },
  "pasos": [
   "Crea tu clave de Gemini en aistudio.google.com (botón Get API key) dentro de un proyecto SIN facturación",
   "En PowerShell: setx GEMINI_API_KEY \"tu-clave-de-gemini\" y abre una terminal nueva",
@@ -19,16 +33,68 @@
   "Ejecuta: python dos_ias.py y escribe un tema, por ejemplo: qué es MCP"
  ],
  "quiz": [
-  {"p": "¿Dónde debe ir la clave de una API?", "op": ["Escrita dentro del script", "En una variable de entorno", "En un archivo subido a GitHub", "En el nombre del archivo"], "ok": 1, "exp": "En una variable de entorno: así no queda en tu código ni se publica por accidente."},
-  {"p": "¿Cómo evitas que tu clave de Gemini genere cobros?", "op": ["Usándola solo de noche", "Creándola en un proyecto sin facturación", "Cambiando el nombre del modelo", "No es posible evitarlo"], "ok": 1, "exp": "Un proyecto sin facturación solo puede usar el nivel gratuito; si llegas al límite, la API responde con error en lugar de cobrar."},
-  {"p": "En el script, ¿quién hace de orquestador?", "op": ["Claude", "Gemini", "Tu propio código", "Google AI Studio"], "ok": 2, "exp": "Tu código decide el orden, qué pide a cada modelo y cómo pasa los resultados de uno a otro."},
-  {"p": "¿Qué no conviene enviar al nivel gratuito de Gemini?", "op": ["Preguntas generales", "Datos privados de clientes", "Temas de estudio", "Textos de prueba"], "ok": 1, "exp": "En el nivel gratuito Google puede usar el contenido para mejorar sus productos; reserva los datos privados para servicios de pago con esa protección."}
+  {
+   "p": "¿Dónde debe ir la clave de una API?",
+   "op": [
+    "Escrita dentro del script",
+    "En una variable de entorno",
+    "En un archivo subido a GitHub",
+    "En el nombre del archivo"
+   ],
+   "ok": 1,
+   "exp": "En una variable de entorno: así no queda en tu código ni se publica por accidente."
+  },
+  {
+   "p": "¿Cómo evitas que tu clave de Gemini genere cobros?",
+   "op": [
+    "Usándola solo de noche",
+    "Creándola en un proyecto sin facturación",
+    "Cambiando el nombre del modelo",
+    "No es posible evitarlo"
+   ],
+   "ok": 1,
+   "exp": "Un proyecto sin facturación solo puede usar el nivel gratuito; si llegas al límite, la API responde con error en lugar de cobrar."
+  },
+  {
+   "p": "En el script, ¿quién hace de orquestador?",
+   "op": [
+    "Claude",
+    "Gemini",
+    "Tu propio código",
+    "Google AI Studio"
+   ],
+   "ok": 2,
+   "exp": "Tu código decide el orden, qué pide a cada modelo y cómo pasa los resultados de uno a otro."
+  },
+  {
+   "p": "¿Qué no conviene enviar al nivel gratuito de Gemini?",
+   "op": [
+    "Preguntas generales",
+    "Datos privados de clientes",
+    "Temas de estudio",
+    "Textos de prueba"
+   ],
+   "ok": 1,
+   "exp": "En el nivel gratuito Google puede usar el contenido para mejorar sus productos; reserva los datos privados para servicios de pago con esa protección."
+  }
  ],
  "tarjetas": [
-  {"f": "Orquestador", "a": "La parte que reparte tareas entre agentes y junta sus resultados; aquí es tu script."},
-  {"f": "SDK oficial", "a": "Librería de cada empresa para llamar a su IA desde tu código (anthropic, google-genai)."},
-  {"f": "Variable de entorno", "a": "Lugar seguro del sistema donde guardas una clave para que el código la lea sin escribirla."},
-  {"f": "Revisión cruzada", "a": "Que un modelo verifique el trabajo de otro para atrapar errores o invenciones."}
+  {
+   "f": "Orquestador",
+   "a": "La parte que reparte tareas entre agentes y junta sus resultados; aquí es tu script."
+  },
+  {
+   "f": "SDK oficial",
+   "a": "Librería de cada empresa para llamar a su IA desde tu código (anthropic, google-genai)."
+  },
+  {
+   "f": "Variable de entorno",
+   "a": "Lugar seguro del sistema donde guardas una clave para que el código la lea sin escribirla."
+  },
+  {
+   "f": "Revisión cruzada",
+   "a": "Que un modelo verifique el trabajo de otro para atrapar errores o invenciones."
+  }
  ],
  "ejercicio": {
   "enunciado": "Ejecuta dos_ias.py con un tema de tu trabajo. Luego cambia los papeles: que Claude investigue y Gemini redacte. Compara qué combinación da mejor resultado y anótalo en tu bitácora.",

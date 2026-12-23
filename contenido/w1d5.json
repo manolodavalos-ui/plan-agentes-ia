@@ -21,7 +21,7 @@
  "codigo": {
   "titulo": "Ejemplos + razonamiento + permiso para no saber",
   "lenguaje": "python",
-  "texto": "import anthropic\nclient = anthropic.Anthropic()\n\nprompt = \"\"\"Clasifica el mensaje del cliente como VENTA, QUEJA o DUDA.\n\n<ejemplos>\nMensaje: \"¿Tienen arroz de 5 kg?\" -> DUDA\nMensaje: \"Llegó mi pedido incompleto\" -> QUEJA\n</ejemplos>\n\n<mensaje>Quiero 20 cajas de aceite para el lunes</mensaje>\n\nPiensa en <razonamiento> y da solo la etiqueta en <respuesta>.\nSi no es claro, responde NO_SE.\"\"\"\n\nmsg = client.messages.create(model=\"claude-sonnet-5-6\", max_tokens=300,\n    messages=[{\"role\": \"user\", \"content\": prompt}])\nprint(msg.content[0].text)"
+  "texto": "import anthropic\nclient = anthropic.Anthropic()\n\nprompt = \"\"\"Clasifica el mensaje del cliente como VENTA, QUEJA o DUDA.\n\n<ejemplos>\nMensaje: \"¿Tienen arroz de 5 kg?\" -> DUDA\nMensaje: \"Llegó mi pedido incompleto\" -> QUEJA\n</ejemplos>\n\n<mensaje>Quiero 20 cajas de aceite para el lunes</mensaje>\n\nPiensa en <razonamiento> y da solo la etiqueta en <respuesta>.\nSi no es claro, responde NO_SE.\"\"\"\n\nmsg = client.messages.create(model=\"claude-sonnet-5-6\", max_tokens=2000,\n    messages=[{\"role\": \"user\", \"content\": prompt}])\n# Claude puede pensar antes de responder: toma solo los bloques de texto\nprint(\"\".join(b.text for b in msg.content if b.type == \"text\"))"
  },
  "quiz": [
   {
@@ -85,7 +85,7 @@
   ]
  },
  "id": "w1d5",
- "actualizado": "2026-12-22",
+ "actualizado": "2026-12-23",
  "video": "media/w1d5.mp4",
  "narracion": [
   "Bienvenido a la quinta sesión. Hoy ves cómo pedir el formato, hacer que Claude razone, usar ejemplos y reducir las alucinaciones.",
