@@ -18,3 +18,15 @@ Reglas: nunca cambies ni borres el `id` de una sesión; el avance de los alumnos
 - Requiere la variable de entorno `GOOGLE_TTS_KEY` (clave restringida a Text-to-Speech del proyecto plan-agentes-ia). Nunca la escribas en el repositorio. Sin clave, genera el video sin voz.
 - Escribe los nombres como se pronuncian (por ejemplo "Visual Studio Code" en lugar de "VS Code").
 - `tools/voces/` guarda voces Piper de respaldo (sin internet), menos naturales.
+
+## Videos animados (tools/anim)
+
+La semana 1 usa animación por código en lugar de diapositivas.
+
+- `base.js`: motor (canvas 1280x720, subtítulos, transiciones). `comun.js`: piezas reutilizables (IA, persona, documento, cierre con teléfono). `<id>.js`: una función por escena, en el mismo orden que `narracion`.
+- `audio/<id>/`: narración de cada escena. `words_<id>.json`: segundo exacto de cada palabra; las escenas usan esos tiempos.
+- Revisar cuadros: `python3 tools/anim/render.py w1d1 tools/anim/words_w1d1.json --fotos 5,20,40 hoja.jpg`
+- Generar: `python3 tools/anim/render.py w1d1 tools/anim/words_w1d1.json tools/anim/audio/w1d1 media/w1d1.mp4` (requiere Playwright con Chromium y ffmpeg).
+- Si cambia la narración: genera el audio con `tools/tts.py`, guarda junto a cada `a0N.wav` su texto en `a0N.wav.txt`, corre `palabras.py` y ajusta los tiempos de `<id>.js`. Si no se puede (sin clave o sin faster-whisper), deja el video como está y avísalo en el PR.
+- Si solo cambia un dato en pantalla (precio, nombre de modelo), revisa que la narración no lo diga también.
+- `make_video.py` no sobrescribe un video que tenga animación aquí, salvo con `--forzar`.

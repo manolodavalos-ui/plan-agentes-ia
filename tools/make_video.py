@@ -232,5 +232,8 @@ def build(c, outdir):
 
 if __name__ == '__main__':
     outdir = sys.argv[1]
-    for p in sys.argv[2:]:
-        c = json.load(open(p)); o, d = build(c, outdir); print(o, round(d), os.path.getsize(o) // 1024, 'KB')
+    for p in [x for x in sys.argv[2:] if x != '--forzar']:
+        c = json.load(open(p))
+        if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anim', c['id'] + '.js')) and '--forzar' not in sys.argv:
+            print(c['id'], 'tiene video animado: usa tools/anim/render.py (ver tools/README.md). No se sobrescribe.'); continue
+        o, d = build(c, outdir); print(o, round(d), os.path.getsize(o) // 1024, 'KB')
