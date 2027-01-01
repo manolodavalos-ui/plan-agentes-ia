@@ -1,0 +1,104 @@
+{
+ "id": "w2d2",
+ "actualizado": "2027-01-01",
+ "semana": "Semana 2",
+ "titulo": "Conversaciones de varios turnos y system prompts",
+ "leccion": [
+  "La API de Claude no recuerda nada entre llamadas. Para tener una conversación, tu programa guarda el historial y lo envía completo en cada llamada: una lista de mensajes que alternan los roles user (tú) y assistant (Claude).",
+  "El system prompt va aparte, en el parámetro system. Ahí defines el rol, el tono y las reglas que Claude debe seguir durante toda la conversación, por ejemplo: «Eres el asistente de una tienda; responde breve y en español de México».",
+  "Con los modelos actuales, como Sonnet 5.6, el historial es de solo agregar: guarda la respuesta completa de Claude tal como llegó (incluye sus bloques de pensamiento) y no edites turnos anteriores ni el system prompt a mitad de la conversación; la API lo rechaza. Si quieres cambiar algo, empieza una conversación nueva.",
+  "Cada turno vuelve a enviar todo el historial, así que las conversaciones largas cuestan más tokens. Por eso conviene un system prompt corto y claro, y cerrar la conversación cuando la tarea termina."
+ ],
+ "diagrama": {
+  "titulo": "Un turno de conversación",
+  "tipo": "ciclo",
+  "nodos": [
+   "Agregas el mensaje del usuario al historial",
+   "Envías system + historial completo",
+   "Claude responde",
+   "Agregas la respuesta completa al historial"
+  ]
+ },
+ "codigo": {
+  "titulo": "Chatbot de consola con memoria (guárdalo como chat.py)",
+  "lenguaje": "python",
+  "texto": "import anthropic\nclient = anthropic.Anthropic()\n\nSISTEMA = \"Eres el asistente de una tienda de abarrotes en México. Responde breve y amable.\"\nhistorial = []\n\nwhile True:\n    texto = input(\"Tú: \")\n    if texto.lower() in (\"salir\", \"adiós\"):\n        break\n    historial.append({\"role\": \"user\", \"content\": texto})\n    msg = client.messages.create(\n        model=\"claude-sonnet-5-6\",\n        max_tokens=4000,\n        system=SISTEMA,\n        messages=historial,\n    )\n    # guarda la respuesta completa (con sus bloques de pensamiento), sin editarla\n    historial.append({\"role\": \"assistant\", \"content\": msg.content})\n    print(\"Claude:\", \"\".join(b.text for b in msg.content if b.type == \"text\"))"
+ },
+ "pasos": [
+  "Activa tu entorno: .venv\\Scripts\\activate",
+  "Ejecuta: python chat.py",
+  "Pregunta algo, y luego haz una pregunta que dependa de la anterior (por ejemplo: ¿y cuánto cuesta?)",
+  "Escribe salir para terminar"
+ ],
+ "quiz": [
+  {
+   "p": "¿Cómo \"recuerda\" Claude lo que dijiste hace dos mensajes?",
+   "op": [
+    "La API guarda la conversación por ti",
+    "Tu programa vuelve a enviar todo el historial en cada llamada",
+    "Con el system prompt",
+    "No puede recordarlo"
+   ],
+   "ok": 1,
+   "exp": "La API no guarda estado: tu código manda la lista completa de mensajes cada vez."
+  },
+  {
+   "p": "¿Dónde defines el rol y las reglas que Claude sigue toda la conversación?",
+   "op": [
+    "En el primer mensaje del assistant",
+    "En el parámetro system",
+    "En max_tokens",
+    "En el nombre del modelo"
+   ],
+   "ok": 1,
+   "exp": "El system prompt va en el parámetro system, separado de los mensajes."
+  },
+  {
+   "p": "A mitad de la conversación quieres cambiar el system prompt. Con Sonnet 5.6, ¿qué conviene hacer?",
+   "op": [
+    "Editarlo y seguir con el mismo historial",
+    "Borrar los bloques de pensamiento",
+    "Empezar una conversación nueva",
+    "Subir max_tokens"
+   ],
+   "ok": 2,
+   "exp": "El historial es de solo agregar: editar turnos anteriores o el system prompt devuelve un error. Empieza de nuevo."
+  }
+ ],
+ "tarjetas": [
+  {
+   "f": "Historial (messages)",
+   "a": "Lista de mensajes user y assistant que tu programa envía completa en cada llamada."
+  },
+  {
+   "f": "System prompt",
+   "a": "Instrucciones de rol, tono y reglas, en el parámetro system."
+  },
+  {
+   "f": "Solo agregar",
+   "a": "En los modelos actuales no se editan turnos anteriores: solo se agregan mensajes nuevos."
+  },
+  {
+   "f": "Costo por turno",
+   "a": "Cada llamada vuelve a enviar todo el historial: más turnos, más tokens de entrada."
+  }
+ ],
+ "ejercicio": {
+  "enunciado": "Adapta el chatbot a tu negocio: escribe un system prompt con rol, tono y 3 reglas (por ejemplo, qué no debe prometer). Prueba 5 turnos seguidos y anota si Claude respetó las reglas en todos.",
+  "pistas": [
+   "Escribe las reglas como lista numerada dentro del system prompt.",
+   "Haz una pregunta que tiente a Claude a romper una regla, para ver si la respeta.",
+   "Imprime len(historial) en cada turno para ver cómo crece."
+  ]
+ },
+ "video": "media/w2d2.mp4",
+ "narracion": [
+  "Bienvenido a la semana dos. Hoy aprendes a tener conversaciones de varios turnos con Claude, y a usar el system prompt.",
+  "La API de Claude no recuerda nada entre llamadas. Para conversar, tu programa guarda el historial y lo envía completo cada vez: una lista de mensajes que alternan entre el usuario y Claude.",
+  "El system prompt va aparte. Ahí defines el rol, el tono y las reglas que Claude sigue durante toda la conversación.",
+  "Con los modelos actuales, el historial es de solo agregar. Guarda la respuesta completa de Claude tal como llegó, y no edites turnos anteriores ni el system prompt a la mitad. Si quieres cambiar algo, empieza una conversación nueva.",
+  "Cada turno vuelve a enviar todo el historial, así que las conversaciones largas cuestan más. Usa un system prompt corto y claro.",
+  "Así funciona un turno: agregas el mensaje del usuario, envías el system prompt con todo el historial, Claude responde, y agregas su respuesta completa. Y se repite.",
+  "Ahora te toca a ti. Ejecuta el chatbot de la app, haz el quiz y el ejercicio práctico."
+ ]
+}

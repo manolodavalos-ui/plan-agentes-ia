@@ -1,14 +1,14 @@
 {
- "version": "2026.12.8",
- "actualizado": "2026-12-22",
+ "version": "2027.01.1",
+ "actualizado": "2027-01-01",
  "recursos": {
   "docs": {
    "nombre": "Docs de Claude",
-   "url": "https://docs.claude.com"
+   "url": "https://platform.claude.com/docs/en/home"
   },
   "aca": {
-   "nombre": "Anthropic Academy",
-   "url": "https://www.anthropic.com/learn"
+   "nombre": "Claude Academy",
+   "url": "https://academy.claude.com/"
   },
   "tut": {
    "nombre": "Tutorial de prompts",
@@ -94,7 +94,7 @@
     {
      "id": "w1d1",
      "dia": "Lun",
-     "tema": "Instalar Python y VS Code, crear la API key con límite de gasto e inscribirte en Anthropic Academy",
+     "tema": "Instalar Python y VS Code, crear la API key con límite de gasto e inscribirte en Claude Academy",
      "recurso": "docs",
      "proyecto": false,
      "material": "contenido/w1d1.json"
@@ -110,7 +110,7 @@
     {
      "id": "w1d3",
      "dia": "Mié",
-     "tema": "Terminar AI Fluency y obtener el certificado",
+     "tema": "Terminar AI Fluency y obtener tu insignia de finalización",
      "recurso": "aca",
      "proyecto": false,
      "material": "contenido/w1d3.json"
@@ -160,14 +160,16 @@
      "dia": "Mar",
      "tema": "Conversaciones de varios turnos y system prompts",
      "recurso": "api",
-     "proyecto": false
+     "proyecto": false,
+     "material": "contenido/w2d2.json"
     },
     {
      "id": "w2d3",
      "dia": "Mié",
-     "tema": "Temperatura, streaming y salida estructurada (JSON)",
+     "tema": "Esfuerzo (effort), streaming y salida estructurada (JSON)",
      "recurso": "api",
-     "proyecto": false
+     "proyecto": false,
+     "material": "contenido/w2d3.json"
     },
     {
      "id": "w2d4",
@@ -229,7 +231,7 @@
     {
      "id": "w3d5",
      "dia": "Vie",
-     "tema": "Extended thinking, imágenes, PDFs, citas y prompt caching",
+     "tema": "Pensamiento adaptativo y esfuerzo, imágenes, PDFs, citas y prompt caching",
      "recurso": "api",
      "proyecto": false
     },
@@ -652,6 +654,11 @@
   }
  ],
  "novedades": [
+  {
+   "fecha": "2027-01-01",
+   "version": "2027.01.1",
+   "texto": "Nuevas lecciones con video para el martes y el miércoles de la semana 2 (el miércoles enseña effort, porque los modelos 5.6 ya no aceptan temperatura) y Anthropic Academy ahora se llama Claude Academy."
+  },
   {
    "fecha": "2026-12-23",
    "version": "2026.12.8",

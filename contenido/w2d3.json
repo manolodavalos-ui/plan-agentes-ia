@@ -1,0 +1,105 @@
+{
+ "id": "w2d3",
+ "actualizado": "2027-01-01",
+ "semana": "Semana 2",
+ "titulo": "Esfuerzo, streaming y salida estructurada (JSON)",
+ "leccion": [
+  "En modelos anteriores se usaba la temperatura para hacer las respuestas más creativas o más predecibles. En Sonnet 5.6 y Opus 5.6 ya no se envía: la API rechaza temperature, top_p y top_k. Si tu curso o un tutorial los usa, quítalos del código.",
+  "Lo que sí controlas es el esfuerzo (output_config.effort): low, medium (el valor por omisión), high, xhigh o max. Más esfuerzo es más razonamiento, más tiempo y más tokens; para tareas simples, como extraer datos, basta low.",
+  "El streaming muestra la respuesta mientras se genera, en lugar de esperar a que termine. Se usa con client.messages.stream y mejora la experiencia en chats; con estos modelos el texto puede llegar en trozos grandes y con pausas, así que no pongas tiempos de espera cortos.",
+  "Para obtener JSON confiable usa las salidas estructuradas: pasas un esquema en output_config.format y la respuesta lo respeta. Revisa primero stop_reason: si no es end_turn (por ejemplo schema_enforcement_failed o max_tokens), reintenta unas pocas veces antes de leer el JSON."
+ ],
+ "diagrama": {
+  "titulo": "Del texto libre a datos que tu programa usa",
+  "tipo": "flujo",
+  "nodos": [
+   "Defines un esquema JSON",
+   "Lo envías en output_config.format",
+   "Revisas stop_reason",
+   "Lees el JSON del bloque de texto",
+   "Usas los campos en tu programa"
+  ]
+ },
+ "codigo": {
+  "titulo": "Extraer un pedido como JSON (guárdalo como pedido.py)",
+  "lenguaje": "python",
+  "texto": "import json\nimport anthropic\nclient = anthropic.Anthropic()\n\nesquema = {\n    \"type\": \"object\",\n    \"properties\": {\n        \"producto\": {\"type\": \"string\"},\n        \"cantidad\": {\"type\": \"integer\"},\n        \"urgente\": {\"type\": \"boolean\"},\n    },\n    \"required\": [\"producto\", \"cantidad\", \"urgente\"],\n    \"additionalProperties\": False,\n}\n\nmsg = client.messages.create(\n    model=\"claude-sonnet-5-6\",\n    max_tokens=4000,\n    output_config={\n        \"effort\": \"low\",  # tarea simple: poco razonamiento\n        \"format\": {\"type\": \"json_schema\", \"schema\": esquema},\n    },\n    messages=[{\"role\": \"user\", \"content\":\n        \"Extrae el pedido: 'Mándame 12 cajas de leche para hoy mismo, porfa'\"}],\n)\n\nif msg.stop_reason != \"end_turn\":\n    print(\"Reintenta. stop_reason =\", msg.stop_reason)\nelse:\n    texto = [b.text for b in msg.content if b.type == \"text\"][-1]\n    pedido = json.loads(texto)\n    print(pedido[\"producto\"], pedido[\"cantidad\"], \"urgente\" if pedido[\"urgente\"] else \"normal\")"
+ },
+ "pasos": [
+  "Activa tu entorno: .venv\\Scripts\\activate",
+  "Ejecuta: python pedido.py",
+  "Cambia el mensaje por otro pedido y vuelve a ejecutarlo",
+  "Prueba streaming: with client.messages.stream(model=\"claude-sonnet-5-6\", max_tokens=4000, messages=[...]) as s: for t in s.text_stream: print(t, end=\"\")"
+ ],
+ "quiz": [
+  {
+   "p": "Copias un ejemplo antiguo que usa temperature=0 con claude-sonnet-5-6. ¿Qué pasa?",
+   "op": [
+    "Responde igual que siempre",
+    "La API devuelve un error: hay que quitar temperature",
+    "Responde más rápido",
+    "Se vuelve más creativo"
+   ],
+   "ok": 1,
+   "exp": "Sonnet 5.6 y Opus 5.6 rechazan temperature, top_p y top_k; se controla el esfuerzo en su lugar."
+  },
+  {
+   "p": "Para extraer datos simples de miles de mensajes, ¿qué esfuerzo conviene?",
+   "op": [
+    "max",
+    "xhigh",
+    "low",
+    "No importa"
+   ],
+   "ok": 2,
+   "exp": "low: menos razonamiento, menos tiempo y menos tokens para una tarea sencilla."
+  },
+  {
+   "p": "¿Qué revisas antes de leer el JSON de una salida estructurada?",
+   "op": [
+    "El nombre del modelo",
+    "stop_reason",
+    "La temperatura",
+    "El primer bloque, siempre"
+   ],
+   "ok": 1,
+   "exp": "Si stop_reason no es end_turn (por ejemplo schema_enforcement_failed), la respuesta puede no estar completa: reintenta."
+  }
+ ],
+ "tarjetas": [
+  {
+   "f": "Esfuerzo (effort)",
+   "a": "Cuánto razona Claude: low, medium, high, xhigh o max. Va en output_config."
+  },
+  {
+   "f": "Streaming",
+   "a": "Recibir la respuesta mientras se genera, con client.messages.stream."
+  },
+  {
+   "f": "Salida estructurada",
+   "a": "Un esquema JSON en output_config.format que la respuesta debe seguir."
+  },
+  {
+   "f": "stop_reason",
+   "a": "Por qué terminó la respuesta: end_turn es normal; max_tokens o schema_enforcement_failed piden reintento."
+  }
+ ],
+ "ejercicio": {
+  "enunciado": "Diseña un esquema para un dato de tu negocio (por ejemplo, una cotización: cliente, producto, cantidad, fecha de entrega). Pásale a Claude 5 mensajes reales y guarda los resultados en una lista. ¿Cuántos salieron correctos?",
+  "pistas": [
+   "Para un campo que puede faltar, usa anyOf con {\"type\": \"null\"}.",
+   "Lee los campos por su nombre, no por su posición.",
+   "Compara el tiempo de respuesta con effort low y con medium."
+  ]
+ },
+ "video": "media/w2d3.mp4",
+ "narracion": [
+  "Bienvenido. Hoy ves tres herramientas de la API: el esfuerzo, el streaming y la salida estructurada en JSON.",
+  "En modelos anteriores se usaba la temperatura para hacer las respuestas más creativas o más predecibles. En Sonnet cinco punto seis y Opus cinco punto seis ya no se envía: la API la rechaza. Si un tutorial la usa, quítala de tu código.",
+  "Lo que sí controlas es el esfuerzo: bajo, medio, alto, muy alto o máximo. Más esfuerzo es más razonamiento, más tiempo y más tokens. Para tareas simples, basta el bajo.",
+  "El streaming muestra la respuesta mientras se genera. Mejora la experiencia en un chat. El texto puede llegar en trozos grandes y con pausas, así que no pongas tiempos de espera cortos.",
+  "Para obtener JSON confiable, usa las salidas estructuradas: pasas un esquema y la respuesta lo respeta. Revisa primero por qué terminó la respuesta, y si algo falló, reintenta.",
+  "Así se convierte texto libre en datos: defines un esquema, lo envías, revisas por qué terminó la respuesta, lees el JSON, y usas los campos en tu programa.",
+  "Ahora te toca a ti. Ejecuta el ejemplo del pedido, haz el quiz y el ejercicio práctico en la app."
+ ]
+}
