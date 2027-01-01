@@ -1,10 +1,10 @@
 {
- "titulo": "Las 4D a fondo y tu certificado",
+ "titulo": "Las 4D a fondo y tu insignia",
  "leccion": [
   "Delegación: decidir qué trabajo hace la IA y qué haces tú, a partir de entender el problema, lo que la IA puede hacer bien y lo que no.",
   "Descripción: comunicar con claridad el resultado que quieres (producto), cómo quieres que se trabaje (proceso) y cómo quieres que se comporte la IA (desempeño).",
   "Discernimiento: evaluar con ojo crítico lo que produce la IA, cómo razonó y cómo se comportó. Descripción y Discernimiento forman un ciclo: describes, evalúas, ajustas.",
-  "Diligencia: hacerte responsable de lo que haces con la IA: ser transparente sobre su uso y verificar antes de compartir o desplegar. Al terminar el curso obtienes tu certificado."
+  "Diligencia: hacerte responsable de lo que haces con la IA: ser transparente sobre su uso y verificar antes de compartir o desplegar. Al terminar el curso en Claude Academy obtienes una insignia de finalización, con PDF y enlace de verificación para compartir en LinkedIn."
  ],
  "diagrama": {
   "titulo": "El ciclo Descripción ↔ Discernimiento",
@@ -78,7 +78,7 @@
   ]
  },
  "id": "w1d3",
- "actualizado": "2026-12-22",
+ "actualizado": "2027-01-01",
  "video": "media/w1d3.mp4",
  "narracion": [
   "Bienvenido a la tercera sesión. Hoy vemos a fondo las cuatro D y terminas el curso para obtener tu certificado.",

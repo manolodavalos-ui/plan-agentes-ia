@@ -1,7 +1,7 @@
 {
  "titulo": "Prepara tu entorno de trabajo",
  "leccion": [
-  "Hoy dejas lista la base para todo el curso: Python, VS Code, una API key de Claude con límite de gasto y tu cuenta en Anthropic Academy.",
+  "Hoy dejas lista la base para todo el curso: Python, VS Code, una API key de Claude con límite de gasto y tu cuenta en Claude Academy (academy.claude.com, antes Anthropic Academy).",
   "La API key es una contraseña que identifica tus programas ante Claude. Se crea en la Console de Claude (platform.claude.com) y solo se muestra una vez, así que guárdala en un lugar seguro y nunca la pegues en tu código ni la subas a GitHub.",
   "El límite de gasto evita sorpresas: la API cobra por tokens (fragmentos de texto) de entrada y de salida. Por ejemplo, Claude Sonnet 5.6 cuesta USD 2 por millón de tokens de entrada y USD 10 por millón de salida; un ejercicio típico del curso cuesta fracciones de centavo.",
   "La forma segura de usar la key es guardarla como variable de entorno (ANTHROPIC_API_KEY). El SDK de Python la lee de ahí automáticamente."
@@ -89,7 +89,7 @@
   ]
  },
  "id": "w1d1",
- "actualizado": "2026-12-23",
+ "actualizado": "2027-01-01",
  "video": "media/w1d1.mp4",
  "extras": [
   {
